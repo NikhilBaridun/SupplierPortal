@@ -1,0 +1,216 @@
+﻿@model SUP_CORE.EFModel.SupReviseModel
+@{
+    ViewBag.Title = "Audit Revise Summary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("SupAuditRevise", "SupAudit", FormMethod.Post, new { id = "AuditFrm" }))
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.SupMasterId)
+    @Html.HiddenFor(model => model.RGrade)
+    <div id="content">
+    <!-- Begin Page Content -->
+    <div class="container-fluid">
+        <!-- DataTales Example -->
+        <div class="card shadow mb-4  border-0">
+            
+            <div class="card-body bg-white">
+               <div align="right">
+                    <p class="col-sm-2 border-left-primary bg-white" align="left" style="margin-right:5px;padding:5px;">
+                        @Html.ActionLink("Back to List", "SupAuditCollection", null, new { @class = "text-primary" })
+                    </p>
+                </div>
+                <div class="card-body ">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12">
+                               <div class="row align-items-center">
+                                    <!-- Title aligned to the left -->
+                                    <div class="col-md-6 text-center">
+                                        <h4>Supplier Audit Form</h4>
+                                    </div>
+        
+                                    <!-- Form fields aligned to the right -->
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                @Html.Label("Document Number", "Document Number", htmlAttributes: new { @class = "control-label " })
+                                                @Html.TextBoxFor(model => model.DocumentNo, new { @id = "DocumentNo", @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })
+                                            </div>
+                                            <div class="col-md-4">
+                                                @Html.Label("Revision Number", "Revision Number", htmlAttributes: new { @class = "control-label " })
+                                                @Html.TextBoxFor(model => model.RevisionNo, new { @id = "RevisionNo", @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })
+                                            </div>
+                                           <div class="col-md-4">
+                                                @Html.Label("Date", "Date", htmlAttributes: new { @class = "control-label " })
+                                                @Html.TextBoxFor(model => model.SDate, new { @id = "sDate", @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-3">
+                                        @Html.Label("Supplier's Name", "Supplier's Name", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.SupplierName, new { @id = "SupName", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Product Category", "Product Category", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.ProdCatName, new { @id = "ProdCatName", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Date of Assessment", "Date of Assessment", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.AssessmentDate, new { @id = "AssessmentDate", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Overall Contact Person", "Overall Contact Person", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.ContactPerson, new { @id = "ContactPerson", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-3">
+                                        @Html.Label("Supplier's Address", "Supplier's Address", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextAreaFor(model => model.SupplierAddress, new { @id = "SupAdd", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Phone Number", "Phone Number", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.MobileNo, new { @id = "MobileNo", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Email", "Email", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.Email, new { @id = "Email", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Purchaser", "Purchaser", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.Purchaser, new { @id = "Purchaser", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-3">
+                                        @Html.Label("Audities Name", "Audities Name", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.AuditiesName, new { @id = "AuditiesName", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                     <div class="col-md-3">
+                                        @Html.Label("Auditor Name", "Auditor Name", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.AuditorName, new { @id = "AuditorName", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Engineering Manager", "Engineering Manager", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.EnggManager, new { @id = "EnggManager", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                    <div class="col-md-3">
+                                        @Html.Label("Quality Manager", "Quality Manager", htmlAttributes: new { @class = "control-label " })
+                                        @Html.TextBoxFor(model => model.QualityManager, new { @id = "QualityManager", @class = "form-control form-control-sm",@autocomplete="off",@readonly = "readonly" })
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                     </div>
+                </div>
+                <div class="table-responsive font mt-3">
+                    <table class="table" id="dataTable" width="100%" cellspacing="0">
+                            @if (Model.TransitionList != null)
+                            {
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr. Number</th>
+                                            <th>Section</th>
+                                            <th>Max Score Each Section</th>
+                                            <th>Revise Score Each Section</th>
+                                            <th>Each Clause Percentage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-nowrap">
+                                        @for (int i = 0; i < Model.TransitionList.Count; i++)
+                                        {
+                                            <tr>
+                                                @Html.HiddenFor(m => m.TransitionList[i].Id)
+                                                @Html.HiddenFor(m => m.TransitionList[i].SerialNumber)
+                                                @Html.HiddenFor(m => m.TransitionList[i].SupMasterId)
+                                                @Html.HiddenFor(m => m.TransitionList[i].ClauseId)
+                                                @Html.HiddenFor(m => m.TransitionList[i].Clause_Name)
+                                                @Html.HiddenFor(m => m.TransitionList[i].MaxScoreEachSection)
+                                                @Html.HiddenFor(m => m.TransitionList[i].ReviseScoreEachSection)
+                                                @Html.HiddenFor(m => m.TransitionList[i].REachClausePercentage)
+
+                                                <td>@Html.DisplayFor(m => m.TransitionList[i].SerialNumber)</td>                                                
+                                                <td>@Html.DisplayFor(m => m.TransitionList[i].Clause_Name)</td>
+                                                <td>@Html.DisplayFor(m => m.TransitionList[i].MaxScoreEachSection)</td>
+                                                <td>@Html.DisplayFor(m => m.TransitionList[i].ReviseScoreEachSection)</td>
+                                                <td>@Html.DisplayFor(m => m.TransitionList[i].REachClausePercentage)%</td>
+                                            </tr>
+                                        }
+                                       
+                                    </tbody>
+                                    <tfoot>
+                                    <tr>
+                                        @Html.HiddenFor(m => m.TotalMaxScore)
+                                        @Html.HiddenFor(m => m.TotalReviseScore)
+                                        @Html.HiddenFor(m => m.FinalPercentage)
+                                        <td colspan="2" class="text-end"><strong>Overall Score</strong></td>
+                                        <td>@Model.TotalMaxScore</td>
+                                        <td>@Model.TotalReviseScore</td>
+                                        <td>@Model.FinalPercentage%</td>
+                                    
+                                    </tr>
+                                   
+                                </tfoot>
+                                    
+                                </table>
+                            }
+                    </table>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        @{
+                            if (@Model.FinalPercentage <= 40)
+                            {
+                                @Html.Label("", $"{@Model.RGrade}", new { @class = "control-label", style = "color: black;background-color: red;" });
+                            }
+                            else if (@Model.FinalPercentage > 40 && @Model.FinalPercentage < 60)
+                            {
+                                @Html.Label("", $"{@Model.RGrade}", new { @class = "control-label", style = "color: black;background-color: yellow;"});
+                            }
+                            else if (@Model.FinalPercentage >= 60 && @Model.FinalPercentage < 80)
+                            {
+                                @Html.Label("", $"{@Model.RGrade}", new { @class = "control-label", style = "color: black;background-color: lightgreen;"});
+                            }
+                            else
+                            {
+                                @Html.Label("", $"{@Model.RGrade}", new { @class = "control-label", style = "color: black;background-color: green;"  });
+                            }
+                        }
+                        
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        @Html.Label("Remark - Conclusion of the Audit", "Remark - Conclusion of the Audit", htmlAttributes: new { @class = "control-label " })
+                        @Html.TextAreaFor(model => model.ConclusionRemark, new { @id = "ConclusionRemark", @class = "form-control form-control-sm",@autocomplete="off" })
+                    </div>
+                </div>
+                 
+            </div>
+        </div>
+            
+           <div class="form-group col-md-12">
+            <div class="col-md-offset-2 col-md-12" align="center">
+                <input type="submit" value="Send" class="btn btn-sm  btn-outline-primary col-sm-1 font" />
+            </div>
+            </div>
+    </div>
+</div>
+   
+}
+
+
+@section Scripts {
+    
+    <script>
+        
+    </script>
+}

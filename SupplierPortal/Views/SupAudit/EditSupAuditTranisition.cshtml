@@ -1,0 +1,578 @@
+﻿@model List<SUP_CORE.EFModel.SupAuditDetail>
+@{
+    ViewBag.Title = "Supplier Audit Transition";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    @*var totals = ViewBag.TotalsByClauseNo as IEnumerable<dynamic>;*@
+    decimal AllClauseAchiveScoreTotal = 0;
+}
+
+@using (Html.BeginForm("EditSupAuditTranisition", "SupAudit", FormMethod.Post, new { id = "AuditFrm" }))
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.AntiForgeryToken()
+
+
+    <div id="clauseContainer">
+        <div align="right">
+                <p class="col-sm-2 border-left-primary bg-white" align="left" style="margin-right:5px;padding:5px;">
+                    @Html.ActionLink("Back to List", "SupAuditTranisition", null, new { @class = "text-primary" })
+                </p>
+        </div>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var clause = Model[i];
+            var ClauseNo = clause.ClauseName.ToString();
+            <div id="clause@i" class="clause-container card shadow mb-4 border">
+                <div class="card-body bg-white">
+                    <h5>@clause.ClauseName. @clause.SupAuditClauseMaster.ClauseName</h5>
+                    <div id="Frm1" class="form-horizontal">
+                        <input type="hidden" name="HeaderId" id="HeaderId" value="@ViewBag.HeaderId" />
+
+                         @Html.HiddenFor(m => m[i].Id)
+                        @Html.HiddenFor(m => m[i].ClauseName)
+                        @Html.HiddenFor(m => m[i].ClauseTag)
+                        @Html.HiddenFor(m => m[i].MaxScore)
+                        @Html.HiddenFor(m => m[i].Description)
+                        @Html.HiddenFor(m => m[i].EvaluationCritera)
+                        @*<div class="clause-no" data-clause-index="@i">@ClauseNo</div>*@
+                        <div class="row mt-5">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Clause Tag
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    @clause.ClauseName - @clause.ClauseTag
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Description
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    @clause.Description
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Evaluation Criteria
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    @*@clause.EvaluationCritera*@
+                                    @Html.Raw(HttpUtility.HtmlDecode(Model[i].EvaluationCritera.Replace("\n", "<br>")))
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Max Score
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="row" id="MaxScoreId_@i">
+                                    @clause.MaxScore
+                
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Applicability
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="row">
+                                   @Html.DropDownListFor(m => m[i].Applicbility, new List<SelectListItem>
+                                    { 
+                                        new SelectListItem { Text = "Applicable", Value = "1", Selected = clause.Applicbility == 1 },
+                                        new SelectListItem { Text = "Not Applicable", Value = "0", Selected = clause.Applicbility == 0 }
+                                    }, new { @class = "form-control form-control-sm",@disabled = "disabled", ClauseNoId = @ClauseNo,@id = "ApplicabilityId_" + i })  
+
+                                    @Html.HiddenFor(m => m[i].Applicbility)
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Achieved Score
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="row">
+                                     @*@Html.TextBoxFor(m => m[i].AchievedScore, new { @class = "form-control form-control-sm ", @readonly = "readonly" })*@
+                                     @Html.TextBoxFor(m => m[i].AchievedScore, new { @class = "form-control form-control-sm ", @readonly = "readonly", @id = "AchievedScoreId_" + i, @data_maxscore = clause.MaxScore  })
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Remark
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    @Html.TextAreaFor(m => m[i].Remark, new { @id = "RemarkId", @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Corrective / Improvement Action
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    @*@Html.TextAreaFor(m => m[i].CorrectiveAction, new { @id = "CorrectiveAction", @class = "form-control form-control-sm", @autocomplete = "off" })*@
+                                   @Html.TextAreaFor(m => m[i].CorrectiveAction, new { @id = "CorrectiveActionId_" + i, @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" }) 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Responsibility
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    @Html.TextAreaFor(m => m[i].Responsibility, new { @id = "Responsibility_" + i, @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Status
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="row">
+                                    @*@Html.TextBoxFor(m => m[i].Status, new { @id = "Status_" + i, @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })*@
+                                     @Html.DropDownListFor(m => m[i].Status, new List<SelectListItem>
+                                    { 
+                                        new SelectListItem { Text = "--Select--", Value = "" }, 
+                                        new SelectListItem { Text = "Open", Value = "Open"},
+                                        new SelectListItem { Text = "Close", Value = "Close"},
+                                        new SelectListItem { Text = "InProcess", Value = "InProcess"},
+                                    }, new { @class = "form-control form-control-sm", @id = "Status_" + i })  
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Target Date
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="row">
+                                @Html.TextBoxFor(m => m[i].TargetDate, "{0:yyyy-MM-dd}", new { @class = "form-control form-control-sm", type = "date", placeholder = "Date", @id = "TargetDate_" + i, @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-2">
+                                <div class="row">
+                                    Date Of Closure
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="row">
+                                    @Html.TextBoxFor(m => m[i].DateOfClosure, "{0:yyyy-MM-dd}", new { @class = "form-control form-control-sm", type = "date", placeholder = "Date", @id = "DateOfClosure_" + i, @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+<div class="card-body bg-white" id="SupplierCommentDivId">
+    <div class="row mt-3">
+        <div class="col-md-2">
+            <div class="row">
+                Supplier Comment
+            </div>
+        </div>
+        <div class="col-md-10">
+            <div class="row">
+                @Html.TextArea("SupplierComment", null, new { @id = "SupplierCommentId", @class = "form-control form-control-sm", @autocomplete = "off" })
+            </div>
+        </div>
+    </div>
+
+</div>
+    <div class="form-group">
+        <button id="btnPrev" type="button" class="btn btn-primary">Previous</button>
+        <button id="btnNext" type="button" class="btn btn-primary">Next</button>
+        
+                                
+    </div>
+    <div class="row">
+            <div class="form-group col-md-12">
+            <div class="col-md-offset-2 col-md-12" align="center">
+                <input id="btnSubmit" type="submit" value="Submit" class="btn btn-sm  btn-primary col-sm-2 font"/>
+            </div>
+        </div>
+    </div>
+    <div id="clauseContainer">
+        <div class="card-body bg-white">
+           
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-offset-2 col-md-12" align="center">
+                            <div class="form-group">
+                                @Html.Label("Achieved Score", "Achieved Score", htmlAttributes: new { @class = "control-label ", style = "background-color: #7374619e; padding: 5px; border-radius: 4px;" })
+                            </div>
+                            <div>
+                             
+                                @foreach (var total in (IEnumerable<dynamic>)ViewBag.TotalsByClauseNo)
+                                {
+                                    <p>Clause No @total.ClauseNo : <span id="SubTotalAchievedClause_@total.ClauseNo">@total.TotalAchievedScore</span></p>
+                                    AllClauseAchiveScoreTotal = AllClauseAchiveScoreTotal + total.TotalAchievedScore;
+                                }
+                                 <p>Total Achieved Score: <span id="SubTotalAchievedClause">@AllClauseAchiveScoreTotal</span></p>
+                               
+                                @*@{
+                                    List<string> uniqueClauseNos = new List<string>();
+                                }
+                                @for (int i = 0; i < Model.Count; i++)
+                                {
+                                    var clause = Model[i];
+                                    var ClauseNo = clause.ClauseName.ToString();
+                                    if (!uniqueClauseNos.Contains(ClauseNo))
+                                     {
+                      
+                                        uniqueClauseNos.Add(ClauseNo);
+            
+                                        <p>ClauseNo @ClauseNo: <span id="SubTotalAchievedClause-@ClauseNo">0</span></p>
+                                        @Html.Hidden($"SubTotalAchievedClause_{ClauseNo}", 0, new { id = $"SubTotalAchievedClause_{ClauseNo}" })
+                                    }   
+                                }
+                                <p>Total Achieved Score: <span id="SubTotalAchievedClause">0</span></p>
+                                <input type="hidden" id="TotAchiveScoreId" name="TotAchiveScore" />*@
+                            </div>
+                        </div>
+    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-offset-2 col-md-12" align="center">
+                             <div class="form-group">
+                                @Html.Label("Max Score", "Max Score", htmlAttributes: new { @class = "control-label ", style = "background-color: #7374619e; padding: 5px; border-radius: 4px;" })
+                            </div>
+                            <div>
+                                @{
+                                    Dictionary<string, int> clauseMaxScoreTotals = new Dictionary<string, int>();
+
+                                    // Calculate individual subtotal for each ClauseNo
+                                    for (int i = 0; i < Model.Count; i++)
+                                    {
+                                        var clause = Model[i];
+                                        var MaxScore = clause.MaxScore;
+                                        var ClauseNo = clause.ClauseName.ToString();
+                                        var ApplicabilityValue = clause.Applicbility;
+                                        
+                                            if (!clauseMaxScoreTotals.ContainsKey(ClauseNo))
+                                            {
+                                                clauseMaxScoreTotals[ClauseNo] = 0;
+                                            }
+                                            if(ApplicabilityValue == 1){
+                                                clauseMaxScoreTotals[ClauseNo] += MaxScore;
+                                            }
+                                            
+                                        
+                                        
+                                    }
+
+                                    // Calculate total of all subtotal MaxScore values
+                                    int totalMaxScore = clauseMaxScoreTotals.Values.Sum();
+                                }
+
+                                @foreach (var clauseNo in clauseMaxScoreTotals.Keys)
+                                {
+                                    <p>ClauseNo @clauseNo: <span id="SubTotalMaxScore-@clauseNo">@clauseMaxScoreTotals[clauseNo]</span></p>
+                                    @Html.Hidden($"SubTotalMaxScore_{clauseNo}", clauseMaxScoreTotals[clauseNo], new { id = $"SubTotalMaxScore_{clauseNo}" })
+                                }
+
+                                <p>Total Max Score : <span id="TotalMaxScoreClause">@totalMaxScore</span></p>
+                                     @Html.Hidden("totalMaxScore", totalMaxScore, new { id = "totalMaxScoreHidden" })
+                                    
+                            </div>
+                        </div>
+    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+}
+
+
+@section Scripts {
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            debugger
+            // Loop through each entry in your model
+            for (var i = 0; i < @Model.Count; i++) {
+                debugger
+                // Get the AchievedScore and MaxScore elements
+                var achievedScore = parseFloat(document.getElementById("AchievedScoreId_" + i).value) || 0;
+                var maxScore = parseFloat(document.querySelector("#MaxScoreId_" + i).innerText) || 0;
+                var ApplicabilityValue = document.getElementById("ApplicabilityId_" + i).value;
+                // Elements to be toggled
+                var correctiveAction = document.getElementById("CorrectiveActionId_" + i);
+                var responsibility = document.getElementById("Responsibility_" + i);
+                var status = document.getElementById("Status_" + i);
+                var targetDate = document.getElementById("TargetDate_" + i);
+                var dateOfClosure = document.getElementById("DateOfClosure_" + i);
+
+                // Compare scores and set readonly attributes accordingly
+                if (ApplicabilityValue == 0) {
+                    correctiveAction.readOnly = true; // Readonly
+                    responsibility.readOnly = true; // Readonly
+                    status.disabled = true;
+                    targetDate.readOnly = true; // Readonly
+                    dateOfClosure.readOnly = true; // Readonly
+                } else if (achievedScore < maxScore) {
+                    correctiveAction.readOnly = false; // Editable
+                    responsibility.readOnly = false; // Editable
+                    status.disabled = false; // Editable
+                    targetDate.readOnly = false; // Editable
+                    dateOfClosure.readOnly = false; // Editable
+                } else {
+                    correctiveAction.readOnly = true; // Readonly
+                    responsibility.readOnly = true; // Readonly
+                    status.disabled = true;
+                    targetDate.readOnly = true; // Readonly
+                    dateOfClosure.readOnly = true; // Readonly
+                        
+                }
+            }
+        });
+        $(document).ready(function () {
+            debugger
+            $('select[name$=".Applicbility"]').each(function () {
+                var index = $(this).attr('name').match(/\[(.*?)\]/)[1]; // Extract index from name attribute
+                var applicability = $(this).val();
+                var $achievedScoreInput = $('#AchievedScore_' + index);
+
+                // Set readonly based on applicability value
+                if (applicability === "0") {
+                    $achievedScoreInput.prop('readonly', true).val(0);
+                } else {
+                    $achievedScoreInput.prop('readonly', false);
+                }
+            });
+            // Function to update totals when Applicability changes
+            $('select[name$=".Applicbility"]').change(function () {
+                debugger
+                var index = $(this).attr('name').match(/\[(.*?)\]/)[1]; // Extract index from name attribute
+                var applicability = $(this).val();
+                var achievedScore = parseFloat($('#AchievedScore_' + index).val()) || 0;
+                var $maxScoreElement = $('#MaxScoreId_' + index);
+                var maxScore = parseFloat($maxScoreElement.text().trim()) || 0;
+                var $achievedScoreInput = $('#AchievedScore_' + index);
+                // Extract ClauseNo using data attribute
+                var clauseNo = $(this).attr('ClauseNoId');
+
+                if (applicability === "0") {
+                    debugger
+                    var currentSubTotalAchievedScore = parseFloat($('#SubTotalAchievedClause-' + clauseNo).text()) || 0;
+                    $('#SubTotalAchievedClause-' + clauseNo).text(currentSubTotalAchievedScore - achievedScore);
+                    $('#SubTotalAchievedClause_' + clauseNo).val(currentSubTotalAchievedScore - achievedScore);
+                    $achievedScoreInput.prop('readonly', true).val(0);
+                    
+
+                    var currentSubTotalMaxScore = parseFloat($('#SubTotalMaxScore-' + clauseNo).text()) || 0;
+                    $('#SubTotalMaxScore-' + clauseNo).text(currentSubTotalMaxScore - maxScore);
+                    $('#SubTotalMaxScore_' + clauseNo).val(currentSubTotalMaxScore - maxScore);
+                } else {
+                    debugger
+                    var currentSubTotalAchievedScore = parseFloat($('#SubTotalAchievedClause-' + clauseNo).text()) || 0;
+                    $('#SubTotalAchievedClause-' + clauseNo).text(currentSubTotalAchievedScore + achievedScore);
+                    $('#SubTotalAchievedClause_' + clauseNo).val(currentSubTotalAchievedScore + achievedScore);
+                    $achievedScoreInput.prop('readonly', false);
+
+                    var currentSubTotalMaxScore = parseFloat($('#SubTotalMaxScore-' + clauseNo).text()) || 0;
+                    $('#SubTotalMaxScore-' + clauseNo).text(currentSubTotalMaxScore + maxScore);
+                    $('#SubTotalMaxScore_' + clauseNo).val(currentSubTotalMaxScore + maxScore);
+                }
+                var updatedTotalMaxScore = 0;
+                $('[id^="SubTotalMaxScore-"]').each(function () {
+                    updatedTotalMaxScore += parseFloat($(this).text()) || 0;
+                });
+
+                $('#TotalMaxScoreClause').text(updatedTotalMaxScore);
+                $('#totalMaxScoreHidden').val(updatedTotalMaxScore); 
+                
+                // Calculate TotAchiveScore
+                var updatedTotAchiveScore = 0;
+                $('[id^="SubTotalAchievedClause-"]').each(function () {
+                    updatedTotAchiveScore += parseFloat($(this).text()) || 0;
+                });
+
+                $('#SubTotalAchievedClause').text(updatedTotAchiveScore);
+                $('#TotAchiveScoreId').val(updatedTotAchiveScore);
+            });
+            var clauseNoTotals = {};
+            var totalAchievedScore = 0;
+            // Iterate over each input.ClassAchiveScore
+            $('input.ClassAchiveScore').each(function () {
+                var achievedScore = parseFloat($(this).val()) || 0;
+                var clauseNo = $(this).attr('class').match(/ClauseNo-(\d+)/)[1]; // Extract ClauseNo from class
+
+                // Update subtotal for this ClauseNo
+                if (!clauseNoTotals[clauseNo]) {
+                    clauseNoTotals[clauseNo] = 0;
+                }
+                clauseNoTotals[clauseNo] += achievedScore;
+
+                // Update total achieved score
+                totalAchievedScore += achievedScore;
+                // Update individual ClauseNo subtotals
+                for (var clauseNo in clauseNoTotals) {
+                    $('#SubTotalAchievedClause-' + clauseNo).text(clauseNoTotals[clauseNo]);
+                    $('#SubTotalAchievedClause_' + clauseNo).val(clauseNoTotals[clauseNo]);
+                }
+
+                // Update total achieved score
+                $('#SubTotalAchievedClause').text(totalAchievedScore);
+                $('#TotAchiveScoreId').val(totalAchievedScore);
+            });
+        });
+        
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('input.ClassAchiveScore').on('input', function () {
+                var subtotal = 0;
+                var clauseNoTotals = {};
+
+                $('input.ClassAchiveScore').each(function () {
+                    var achievedScore = parseFloat($(this).val()) || 0;
+                    var clauseNo = $(this).attr('class').match(/ClauseNo-(\d+)/)[1]; // Extract ClauseNo from class
+                    subtotal += achievedScore;
+
+                    // Update subtotal for this ClauseNo
+                    if (!clauseNoTotals[clauseNo]) {
+                        clauseNoTotals[clauseNo] = 0;
+                    }
+                    clauseNoTotals[clauseNo] += achievedScore;
+                });
+
+                // Update subtotal for all ClauseNos
+                $('#SubTotalAchievedClause').text(subtotal);
+                $('#TotAchiveScoreId').val(subtotal);
+                // Update individual ClauseNo subtotals
+                for (var clauseNo in clauseNoTotals) {
+                    $('#SubTotalAchievedClause-' + clauseNo).text(clauseNoTotals[clauseNo]);
+                    $('#SubTotalAchievedClause_' + clauseNo).val(clauseNoTotals[clauseNo]);
+                }
+            });
+
+        });
+        $(document).ready(function () {
+            debugger
+            var clauseCount = @Model.Count; // Get total number of clauses from Model
+            var currentClauseIndex = 0; // Track the index of the currently displayed clause
+
+            // Initially hide all clauses except the first one
+            $(".clause-container").not(":eq(0)").hide();
+
+            // Hide the Previous button initially if on the first clause
+            $("#btnPrev").hide();
+            
+            $("#btnNext").click(function () {
+                debugger
+      
+                // Hide the current active clause
+                $(".clause-container").eq(currentClauseIndex).hide();
+                // Move to the next clause
+                currentClauseIndex++;
+                if (currentClauseIndex < clauseCount) {
+                    debugger
+                    // Show the next clause
+                    $(".clause-container").eq(currentClauseIndex).show();
+                }
+                
+                // If it's the last clause, hide Next button and show Submit button
+                if (currentClauseIndex === clauseCount - 1) {
+                    $("#btnNext").hide();
+                    //$("#btnSubmit").show();
+                }
+
+                // Show the Previous button when moving away from the first clause
+                if (currentClauseIndex > 0) {
+                    $("#btnPrev").show();
+                    $("#SupplierCommentDivId").hide();
+                    
+                }
+                        
+                   
+            });
+
+            $("#btnPrev").click(function () {
+                // Hide the current active clause
+                $(".clause-container").eq(currentClauseIndex).hide();
+
+                // Move to the previous clause
+                currentClauseIndex--;
+
+                if (currentClauseIndex >= 0) {
+                    // Show the previous clause
+                    $(".clause-container").eq(currentClauseIndex).show();
+                }
+
+                // If moving to the first clause, hide Previous button
+                if (currentClauseIndex === 0) {
+                    $("#btnPrev").hide();
+                    $("#SupplierCommentDivId").show();
+                }
+
+                // Always show Next button when moving back
+                $("#btnNext").show();
+
+                // Hide Submit button when moving away from the last clause
+                if (currentClauseIndex !== clauseCount - 1) {
+                    //$("#btnSubmit").hide();
+                }
+            });
+
+         
+        });
+     
+        $(document).ready(function () {
+
+            $('#AuditFrm').submit(function () {
+                debugger
+                var TotAchiveScoreValue = $('#TotAchiveScoreId').val();
+                var totalMaxScoreValue = $('#totalMaxScoreHidden').val(); 
+                return true; // Allow form submission to continue
+            });
+        });
+    </script>
+}

@@ -1,0 +1,142 @@
+﻿@model SUP_CORE.EFModel.SupAuditClauseDetail
+
+@{
+    ViewBag.Title = "Edit Clause Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="content-wrapper">
+        <div class="container-scroller">
+            <div align="right">
+                <p class="col-sm-2 border-left-primary bg-white" align="left" style="margin-right:5px;padding:5px;">
+                    @Html.ActionLink("Back to List", "Index", null, new { @class = "text-primary" })
+                </p>
+            </div>
+            <div class="card border-0">
+                <div class="card-body ">
+                    
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    @Html.HiddenFor(model => model.Id)
+                     <div class="form">
+                          <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                       @Html.Label("Clause Name", "Clause Name", htmlAttributes: new { @class = "control-label " })
+                                        <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="form-group">
+                                        @Html.DropDownList("ClauseName", ViewBag.MainClauseList as SelectList, "-Select-", new { @id = "ClauseId", @class = "form-control form-control-sm"})
+                                    @Html.ValidationMessageFor(model => model.ClauseName, "", new { @class = "text-danger" })
+                                    </div>
+                            </div>
+
+                        </div>
+                            <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                       @Html.Label("Clause Tag", "Clause Tag", htmlAttributes: new { @class = "control-label " })
+                                        <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                       @Html.DropDownList("ClauseTag", 
+                                            Enumerable.Range(0, 26).Select(x => new SelectListItem 
+                                            { 
+                                                Text = ((char)('a' + x)).ToString(), 
+                                                Value = ((char)('a' + x)).ToString() 
+                                            }), 
+                                            "-Select-", 
+                                            new { @id = "ClauseTag", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                            @Html.ValidationMessageFor(model => model.ClauseTag, "", new { @class = "text-danger" })
+                                    </div>
+                            </div>
+
+                        </div>
+                             <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                      @Html.Label("Description", "Description", htmlAttributes: new { @class = "control-label " })
+                                        <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                             <div class="col-md-9">
+                            <div class="form-group">
+                                    @Html.TextAreaFor(model => model.Description, new { @id = "DescriptionId", @class = "form-control form-control-sm", @autocomplete = "Off", @rows = "4"})
+                                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                            </div>
+                         </div>
+                        </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                           @Html.Label("Evaluation Critera", "Evaluation Criteria", htmlAttributes: new { @class = "control-label " })
+                                            <label class="text-danger control-label">*</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                        <div class="form-group">
+                                                @Html.TextAreaFor(model => model.EvaluationCritera, new { @id = "DescriptionId", @class = "form-control form-control-sm", @autocomplete = "Off", @rows = "4"})
+                                            @Html.ValidationMessageFor(model => model.EvaluationCritera, "", new { @class = "text-danger" })
+                                        </div>
+                                </div>
+                        </div>
+                     </div>
+                       <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label("Max Score", "Max Score", htmlAttributes: new { @class = "control-label " })
+                                    <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                   @Html.TextBoxFor(model => model.MaxScore, new { @id = "MaxScoreId",@type="number",@class = "form-control form-control-sm", @autocomplete = "off", @maxlength = "3" } )
+                                    @Html.ValidationMessageFor(model => model.MaxScore, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                     @Html.Label("Status", "Status", htmlAttributes: new { @class = "control-label " })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                  @Html.DropDownList("Status", new[]{
+                                           new SelectListItem(){ Text = "True", Selected = (Model.Status == false ? true:false) },
+                                           new SelectListItem(){ Text = "False", Selected = (Model.Status == true ? true:false) },
+
+                                        }, null, new { @id = "Status", @class = "form-control form-control-sm font padding-drop" })
+                                </div>
+                            </div>
+                        </div>
+                  
+                    
+                </div>
+            </div>
+            <div class="form-group col-sm-12 m-md-2" align="center">
+                <input type="submit" value="Update" class="btn btn-sm  btn-outline-primary col-sm-1 font" />
+            </div>
+        </div>
+    </div>
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#MaxScoreId').on('input', function () {
+            var input = $(this).val();
+            var sanitizedInput = input.replace(/\D/g, ''); // Remove non-digit characters
+
+            if (input !== sanitizedInput) {
+                // Update the input field value with the sanitized input
+                $(this).val(sanitizedInput);
+            }
+        });
+    });
+</script>

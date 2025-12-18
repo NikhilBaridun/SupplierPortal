@@ -1,0 +1,1881 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    int? pId = Convert.ToInt32(Session["RoleID"].ToString());
+    var monthYear = DateTime.Now.ToString("MMM - yyyy");
+    var rejectList = ViewBag.RejectList as List<SUP_CORE.EFModelViews.RejectList>;
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+<div class="card-body" style="padding:0px;color:black">
+    <div id="content">
+        <!-- Begin Page Content -->
+        <div class="container-fluid">
+            <!-- DataTales Example -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="mb-2">
+                        <div class="row">
+                            <div class="col-md-12">
+                                @if (pId == 1 || pId == 2 || pId == 4)
+                                {<p class="col-sm-12 border-left-primary bg-gradient m-2" align="left" style="padding:5px;">
+                                        Purchase order 	&#38; Invoice Statistics:
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-primary text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Suppliers</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.Supplier</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/u2.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-warning text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Open PO Line Items</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.PendingPO</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_1.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">PMSC Line items</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.PMSC</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_21.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-success text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Invoice details </div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.Invoice</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_7.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color1 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Due delivery PO Lines</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.DuePO</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_5.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color2 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Undue delivery PO Lines</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.UnduePO</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_4.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <p class="border-left-primary bg-gradient m-2" style="padding: 5px;"> Inspection Call Statistics:</p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="text-right" style="padding: 5px;">
+                                                Filter: <input type="text" id="datepicker" class="dtpInsp" readonly="readonly">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color3 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Total Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="vtlClass">@ViewBag.TotalList</h5></div>
+
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IInsp1.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-warning text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Pending Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="ptlClass">@ViewBag.PendingList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IPending.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color5 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Allocated Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="acClass">@ViewBag.Allocated</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IAllocate.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Reworked Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rdClass">@ViewBag.Reworked</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IRework.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color6 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Approved/Waiver Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="appClass">@ViewBag.Approved</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IApproved.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Rejected Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rjList">@ViewBag.RejectedList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IReject1.png" width="45" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                                else if (pId == 3)
+                                {<p class="col-sm-12 border-left-primary bg-gradient m-2" align="left" style="padding:5px;">
+                                        Purchase order 	&#38; Invoice Statistics:
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-warning text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Open PO Line Items</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.PendingPO</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_1.png" width="80" /></div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Pending Material at Subcontractor</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.PMSC</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_21.png" width="80" /></div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-success text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Invoice details</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.Invoice</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_3.png" width="80" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color1 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Due delivery PO Lines</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.SDuePO</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_5.png" width="80" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color2 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Undue delivery PO Lines</div>
+                                                            <div class="text-lg fw-bold"><h5>@ViewBag.SUnduePO</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/po_4.png" width="80" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <p class="border-left-primary bg-gradient m-2" style="padding: 5px;"> Inspection Call Statistics:</p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="text-right" style="padding: 5px;">
+                                                Filter: <input type="text" id="datepicker" class="dtpInsp" readonly="readonly">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color3 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Total Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="vtlClass">@ViewBag.TotalList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IInsp1.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-warning text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Pending Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="ptlClass">@ViewBag.PendingList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IPending.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color4 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Allocated Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="acClass">@ViewBag.Allocated</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IAllocate.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color5 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Reworked Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rdClass">@ViewBag.Reworked</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IRework.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color6 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Approved/Waiver Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="appClass">@ViewBag.Approved</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IApproved.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Rejected Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rjList">@ViewBag.RejectedList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IReject1.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    //  start Inspection Summry by Supplier
+                                    <div class="row mt-2">
+                                        <div class="col-md-12">
+                                            <div class="card shadow border-0">
+                                                <div class="card-header py-3 bg-color3 text-white">
+                                                    <div class="row align-items-center">
+
+                                                        <!-- Title -->
+                                                        <div class="col-12 col-md-5 mb-2 mb-md-0">
+                                                            <h5 id="analysisTitle" class="m-0">
+                                                                Inspection Analysis : (@monthYear)
+                                                            </h5>
+                                                        </div>
+
+                                                        <!-- Date Filters -->
+                                                        <div class="col-12 col-md-7 d-flex flex-wrap justify-content-md-end align-items-center" style="gap: 20px;">
+
+                                                            <!-- From Date -->
+                                                            <div class="d-flex align-items-center" style="gap: 8px;">
+                                                                <label for="frmDate" class="text-white mb-0">From:</label>
+                                                                <input name="frm_Date" id="frm_Date" type="date"
+                                                                       class="form-control form-control-sm"
+                                                                       style="width: 150px;" autocomplete="off" />
+                                                            </div>
+
+                                                            <!-- To Date -->
+                                                            <div class="d-flex align-items-center" style="gap: 8px;">
+                                                                <label for="toDate" class="text-white mb-0">To:</label>
+                                                                <input name="to_Date" id="to_Date" type="date"
+                                                                       class="form-control form-control-sm"
+                                                                       style="width: 150px;" autocomplete="off" />
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body" style="background-color: #d3d3d32b;">
+                                                <div class="d-flex flex-wrap text-center justify-content-around align-items-center gap-2">
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Raised Calls</h6>
+                                                        <h5 id="raisedCalls">@ViewBag.CurrentMonthRaisedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Waiver Calls</h6>
+                                                        <h5 id="waiverCalls">@ViewBag.CurrentMonthWaiverCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Attended Calls</h6>
+                                                        <h5 id="attendedCalls">@ViewBag.CurrentMonthAttendedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Accepted Calls</h6>
+                                                        <h5 id="acceptedCalls">@ViewBag.CurrentMonthAcceptedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rejected Calls</h6>
+                                                        <h5 id="rejectedCalls">@ViewBag.CurrentMonthRejectedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rework Calls</h6>
+                                                        <h5 id="reworkCalls">@ViewBag.CurrentMonthReworkCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rejection %</h6>
+                                                        <h5 id="rejectPercent">@ViewBag.RejectPercent%</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rework %</h6>
+                                                        <h5 id="reworkPercent">@ViewBag.ReworkPercent%</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Avg. Ageing in Days</h6>
+                                                        <h5 id="avgAgingDays">@ViewBag.avgAgingDays</h5>
+                                                    </div>
+                                                </div>
+
+                                                <!-- ✅ New Inner Card for Quantity Info -->
+                                                <div class="row mt-4">
+                                                    <div class="col-md-12">
+                                                        <div class="card shadow-sm border-1">
+                                                            <div class="card-body text-center">
+                                                                <div class="row">
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Total Inspected Qty</h6>
+                                                                        <h5 id="totalInspectedQty">@ViewBag.TotalInspectedQty</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Total Rejected Qty</h6>
+                                                                        <h5 id="totalRejectedQty">@ViewBag.TotalRejectedQty</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Total Rework Qty</h6>
+                                                                        <h5 id="totalReworkQty">@ViewBag.TotalReworkQty</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Rejected Qty %</h6>
+                                                                        <h5 id="rejectedQtyPercent">@ViewBag.RejectedQtyPercent%</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2">
+                                                                        <h6 class="text-muted mb-1">Rework Qty %</h6>
+                                                                        <h5 id="reworkQtyPercent">@ViewBag.ReworkQtyPercent%</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- End Inner Card -->
+                                                <div class="card shadow mt-4">
+                                                    <div class="card-body">
+                                                        <div class="table-responsive">
+                                                            <table class="table" id="RejectiondataTable" width="100%" cellspacing="0">
+                                                                <thead>
+                                                                    <tr class="text-nowrap bg-color3" style="color:white;">
+                                                                        <th>Rejection Reason</th>
+                                                                        <th>Sum of Rej. Insp. calls</th>
+                                                                        <th>Sum of Rej. Qty</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="text-nowrap">
+                                                                    @if (rejectList != null && rejectList.Any())
+                                                                    {
+
+                                                                        foreach (var item in rejectList)
+                                                                        {
+                                                                            <tr>
+
+                                                                                <td>@item.RejReason</td>
+                                                                                <td>@item.SumOfRejInspCall</td>
+                                                                                <td>@item.SumOfRejQty</td>
+                                                                            </tr>
+
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <tr>
+                                                                            <td colspan="3" class="text-muted">No data available</td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    //  end Inspection Summry by Supplier
+
+                                }
+                                else if (pId == 6 || pId == 34)
+                                {
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <p class="border-left-primary bg-gradient m-2" style="padding: 5px;"> Inspection Call Statistics:</p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="text-right" style="padding: 5px;">
+                                                Filter: <input type="text" id="datepicker" class="dtpInsp" readonly="readonly">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color3 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Total Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="vtlClass">@ViewBag.TotalList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IInsp1.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-warning text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Pending Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="ptlClass">@ViewBag.PendingList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IPending.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color5 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Allocated Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="acClass">@ViewBag.Allocated</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IAllocate.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Reworked Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rdClass">@ViewBag.Reworked</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IRework.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color6 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Approved/Waiver Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="appClass">@ViewBag.Approved</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IApproved.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Rejected Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rjList">@ViewBag.RejectedList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IReject1.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    @*Start Raised-Attended Calls Chart*@
+                                         <div class="row g-2 align-items-stretch">
+                                <div class="col-12 col-md-6 d-flex">
+                                    <div class="card shadow mb-2 border-0 dashboard-card h-100 w-100">
+
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center p-2" style="gap: 15px;">
+                                            <p class="border-left-primary bg-gradient m-0 flex-grow-1 flex-md-grow-0"
+                                               style="padding: 6px 10px; min-width: 150px;">
+                                                Status Wise Calls:
+                                            </p>
+
+                                            <div class="d-flex flex-wrap align-items-center" style="gap: 15px;">
+                                                <div class="d-flex align-items-center" style="gap: 6px;">
+                                                    <label for="fromDate" class="text-dark m-0">From:</label>
+                                                    <input name="fromDate" id="fromDate" type="date"
+                                                           class="form-control form-control-sm"
+                                                           style="width:130px;" autocomplete="off" />
+                                                </div>
+
+                                                <div class="d-flex align-items-center" style="gap: 6px;">
+                                                    <label for="toDate" class="text-dark m-0">To:</label>
+                                                    <input name="toDate" id="toDate" type="date"
+                                                           class="form-control form-control-sm"
+                                                           style="width:130px;" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- CARD BODY -->
+                                        <div class="card-body">
+                                            <div class="chart-wrapper">
+                                                <canvas id="CallsChart"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ---------------------- SECOND CARD ---------------------- -->
+                                <div class="col-12 col-md-6 d-flex">
+                                    <div class="card shadow mb-2 border-0 dashboard-card h-100 w-100">
+
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center p-2" style="gap: 15px;">
+
+                                            <!-- Heading -->
+                                            <p class="border-left-primary bg-gradient m-0 flex-grow-1 flex-md-grow-0"
+                                               style="padding: 6px 10px; min-width: 180px;">
+                                                Engg. End Insp. Call
+                                            </p>
+
+                                            <!-- Date Inputs -->
+                                            <div class="d-flex flex-wrap align-items-center" style="gap: 15px;">
+
+                                                <!-- From -->
+                                                <div class="d-flex align-items-center" style="gap: 6px;">
+                                                    <label class="m-0">From:</label>
+                                                    <input type="date" id="EnggFromDate"
+                                                           class="form-control form-control-sm"
+                                                           style="width:130px;">
+                                                </div>
+
+                                                <!-- To -->
+                                                <div class="d-flex align-items-center" style="gap: 6px;">
+                                                    <label class="m-0">To:</label>
+                                                    <input type="date" id="EnggToDate"
+                                                           class="form-control form-control-sm"
+                                                           style="width:130px;">
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-3">
+                                            <div class="col-12">
+                                                <div class="d-flex flex-wrap align-items-center justify-content-center" style="gap:10px;">
+
+                                                    <label class="mb-0 flex-shrink-0">Engineer</label>
+
+                                                    @Html.DropDownList(
+                                                        "EnggID",
+                                                        (SelectList)ViewBag.EngineerList,
+                                                        "Select Engineer",
+                                                        new
+                                                             {
+                                                            @class = "form-control form-control-sm",
+                                                            @id = "EngineerID",
+                                                            style = "min-width:150px; max-width:250px; width:100%;"
+                                                        }
+                                                    )
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="call-stats">
+
+                                                <div class="call-item">
+                                                    <span class="label">No. of Calls Attended</span>
+                                                    <span class="count" id="EnggAttendedCalls">@ViewBag.EnggAttendedCalls</span>
+                                                </div>
+
+                                                <div class="call-item">
+                                                    <span class="label">No. of Calls Rework</span>
+                                                    <span class="count" id="EnggReworkCalls">@ViewBag.EnggReworkCalls</span>
+                                                </div>
+
+                                                <div class="call-item">
+                                                    <span class="label">No. of Calls Rejected</span>
+                                                    <span class="count" id="EnggRejectedCalls">@ViewBag.EnggRejectedCalls</span>
+                                                </div>
+
+                                                <div class="call-item">
+                                                    <span class="label">No. of Calls Waiver</span>
+                                                    <span class="count" id="EnggWaiverCalls">@ViewBag.EnggWaiverCalls</span>
+                                                </div>
+
+                                                <div class="call-item">
+                                                    <span class="label">No. of Calls Accepted</span>
+                                                    <span class="count" id="EnggAcceptedCalls">@ViewBag.EnggAcceptedCalls</span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @section scripts
+                                        {
+                                    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4"></script>
+                                    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
+                                    <script type="text/javascript">
+
+                                        $(document).ready(function () {
+                                            debugger
+                                            CallsChart();
+                                            $('#fromDate, #toDate').on('change', function () {
+                                                const fromDate = $('#fromDate').val();
+                                                const toDate = $('#toDate').val();
+
+                                                if (fromDate && toDate) {
+                                                    UpdateChart(fromDate, toDate);
+                                                } else {
+                                                    UpdateChart(); // no parameters → default chart
+                                                }
+                                            });
+                                        });
+                                        let callsChartInstance = null;
+                                        function CallsChart(fromDate = null, toDate = null) {
+                                            $.ajax({
+                                                url: '/Home/GetCallsChartData', // controller endpoint
+                                                type: 'GET',
+                                                data: { fromDate: fromDate, toDate: toDate },
+                                                success: function (data) {
+                                                    const ctx = document.getElementById('CallsChart').getContext('2d');
+
+                                                    // Destroy existing chart to prevent overlapping
+                                                    if (callsChartInstance) {
+                                                        callsChartInstance.destroy();
+                                                    }
+
+                                                    callsChartInstance = new Chart(ctx, {
+                                                        type: 'pie',
+                                                        data: {
+                                                            labels: ['Pending Calls', 'Waiver Calls', 'Accepted Calls', 'Rejected Calls', 'Rework Calls'],
+                                                            datasets: [{
+                                                                data: [
+                                                                    data.pendingCalls,
+                                                                    data.waiverCalls,
+                                                                    data.acceptedCalls,
+                                                                    data.rejectedCalls,
+                                                                    data.reworkCalls
+                                                                ],
+                                                                backgroundColor: [
+                                                                    '#f6c23e',
+                                                                    '#1cc88a',
+                                                                    '#4e73df',
+                                                                    '#e74a3b',
+                                                                    '#fd7e14'
+                                                                ],
+                                                                borderWidth: 1
+                                                            }]
+                                                        },
+                                                        options: {
+                                                            responsive: true,
+                                                            maintainAspectRatio: false ,
+                                                            plugins: {
+                                                                legend: { position: 'bottom' },
+                                                                datalabels: {
+                                                                    color: 'white',
+                                                                    formatter: function (value) {
+                                                                        return value > 0 ? value : '';
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    });
+                                                },
+                                                error: function () {
+                                                    alert('Error loading chart data.');
+                                                }
+                                            });
+                                        }
+
+                                        // Wrapper function for clarity
+                                        function UpdateChart(fromDate, toDate) {
+                                            CallsChart(fromDate, toDate);
+                                        }
+                                    </script>
+                                }
+                                @*End Raised-Attended Calls Chart*@
+                            </div>
+                                    @*End Raised-Attended Calls Chart*@
+                                    //start Current Month-Year Call Details
+                                    <div class="row mt-4">
+                                        <div class="col-md-12">
+                                            <div class="card shadow border-0">
+                                                <div class="card-header py-3 bg-color3 text-white">
+
+                                                    <!-- ROW 1: CENTERED TITLE -->
+                                                    <div class="row">
+                                                        <div class="col-12 text-center mb-3">
+                                                            <h5 id="analysisTitle" class="m-0">
+                                                                Inspection Analysis : (@monthYear)
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- ROW 2: CENTER ALIGNED FILTERS -->
+                                                    <div class="row">
+                                                        <div class="col-12">
+
+                                                            <!-- Center the whole row -->
+                                                            <div class="d-flex flex-wrap justify-content-center align-items-center" style="gap: 20px;">
+
+                                                                <!-- Supplier -->
+                                                                <div class="d-flex align-items-center" style="gap:10px;">
+                                                                    <label for="SupplierID" class="text-white mb-0" style="white-space: nowrap;">
+                                                                        Supplier
+                                                                    </label>
+
+                                                                    @Html.DropDownList(
+                                                                        "SupplierID",
+                                                                        (SelectList)ViewBag.SupplierList,
+                                                                        "Select Supplier",
+                                                                        new
+                                                                             {
+                                                                            @class = "form-control form-control-sm",
+                                                                            @id = "SupplierID",
+                                                                            style = "min-width: 250px;"  /* WIDE DROPDOWN */
+                                                                        }
+                                                                    )
+                                                                </div>
+
+                                                                <!-- From Date -->
+                                                                <div class="d-flex align-items-center" style="gap:10px;">
+                                                                    <label class="text-white mb-0" style="white-space: nowrap;">From Date</label>
+                                                                    <input type="date" id="mindate" name="mindate"
+                                                                           class="form-control form-control-sm" style="width:150px;">
+                                                                </div>
+
+                                                                <!-- To Date -->
+                                                                <div class="d-flex align-items-center" style="gap:10px;">
+                                                                    <label class="text-white mb-0" style="white-space: nowrap;">To Date</label>
+                                                                    <input type="date" id="maxdate" name="maxdate"
+                                                                           class="form-control form-control-sm" style="width:150px;">
+                                                                </div>
+
+                                                                <!-- Export Button -->
+                                                                <input type="button"
+                                                                       value="Export Excel"
+                                                                       class="btn btn-success"
+                                                                       id="btnExcel" />
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="card-body" style="background-color: #d3d3d32b;">
+                                                <div class="d-flex flex-wrap text-center justify-content-around align-items-center gap-2">
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Raised Calls</h6>
+                                                        <h5 id="raisedCalls">@ViewBag.CurrentMonthRaisedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Waiver Calls</h6>
+                                                        <h5 id="waiverCalls">@ViewBag.CurrentMonthWaiverCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Attended Calls</h6>
+                                                        <h5 id="attendedCalls">@ViewBag.CurrentMonthAttendedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Accepted Calls</h6>
+                                                        <h5 id="acceptedCalls">@ViewBag.CurrentMonthAcceptedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rejected Calls</h6>
+                                                        <h5 id="rejectedCalls">@ViewBag.CurrentMonthRejectedCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rework Calls</h6>
+                                                        <h5 id="reworkCalls">@ViewBag.CurrentMonthReworkCalls</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rejection %</h6>
+                                                        <h5 id="rejectPercent">@ViewBag.RejectPercent%</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Rework %</h6>
+                                                        <h5 id="reworkPercent">@ViewBag.ReworkPercent%</h5>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <h6 class="text-muted mb-1">Avg. Ageing in Days </h6>
+                                                        <h5 id="avgAgingDays">@ViewBag.avgAgingDays</h5>
+                                                    </div>
+                                                </div>
+
+                                                <!-- ✅ New Inner Card for Quantity Info -->
+                                                <div class="row mt-4">
+                                                    <div class="col-md-12">
+                                                        <div class="card shadow-sm border-1">
+                                                            <div class="card-body text-center">
+                                                                <div class="row">
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Total Inspected Qty</h6>
+                                                                        <h5 id="totalInspectedQty">@ViewBag.TotalInspectedQty</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Total Rejected Qty</h6>
+                                                                        <h5 id="totalRejectedQty">@ViewBag.TotalRejectedQty</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Total Rework Qty</h6>
+                                                                        <h5 id="totalReworkQty">@ViewBag.TotalReworkQty</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2 border-end">
+                                                                        <h6 class="text-muted mb-1">Rejected Qty %</h6>
+                                                                        <h5 id="rejectedQtyPercent">@ViewBag.RejectedQtyPercent%</h5>
+                                                                    </div>
+                                                                    <div class="col-md-2">
+                                                                        <h6 class="text-muted mb-1">Rework Qty %</h6>
+                                                                        <h5 id="reworkQtyPercent">@ViewBag.ReworkQtyPercent%</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- End Inner Card -->
+                                                <div class="card shadow mt-4">
+                                                    <div class="card-body">
+                                                        <div class="table-responsive">
+                                                            <table class="table" id="RejectiondataTable" width="100%" cellspacing="0">
+                                                                <thead>
+                                                                    <tr class="text-nowrap bg-color3" style="color:white;">
+                                                                        <th>Rejection Reason</th>
+                                                                        <th>Sum of Rej. Insp. calls</th>
+                                                                        <th>Sum of Rej. Qty</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="text-nowrap">
+                                                                    @if (rejectList != null && rejectList.Any())
+                                                                    {
+
+                                                                        foreach (var item in rejectList)
+                                                                        {
+                                                                            <tr>
+
+                                                                                <td>@item.RejReason</td>
+                                                                                <td>@item.SumOfRejInspCall</td>
+                                                                                <td>@item.SumOfRejQty</td>
+                                                                            </tr>
+
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <tr>
+                                                                            <td colspan="3" class="text-muted">No data available</td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    //end Current Month-Year Call Details
+                                }
+                                else if (pId == 7)
+                                {
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <p class="border-left-primary bg-gradient m-2" style="padding: 5px;"> Inspection Call Statistics:</p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="text-right" style="padding: 5px;">
+                                                Filter: <input type="text" id="datepicker" class="dtpInsp" readonly="readonly">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color3 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Total Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="vtlClass">@ViewBag.TotalList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IInsp1.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-warning text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Pending Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="ptlClass">@ViewBag.PendingList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IPending.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color5 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Allocated Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="acClass">@ViewBag.Allocated</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IAllocate.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Reworked Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rdClass">@ViewBag.Reworked</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IRework.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-color6 text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Approved/Waiver Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="appClass">@ViewBag.Approved</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IApproved.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4 col-md-6 mb-4">
+                                            <div class="card bg-danger text-white h-100 CardMouseEffect">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="text-white-75 small">Rejected Calls</div>
+                                                            <div class="text-lg fw-bold"><h5 id="rjList">@ViewBag.RejectedList</h5></div>
+                                                        </div>
+                                                        <div style="text-align: right"><img src="../../Images/IReject1.png" width="65" /></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                                else
+                                {
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (pId == 1 || pId == 2 || pId == 3 || pId == 4)
+                {
+                    <div class="col-xl-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <i class="fas fa-chart-pie me-1"></i>
+                                Open PO Warehouse
+                            </div>
+                            <div class="card-body"><canvas id="myChart" width="100%" height="60"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <i class="fas fa-chart-pie me-1"></i>
+                                PMSC Warehouse
+                            </div>
+                            <div class="card-body"><canvas id="myChart2" width="100%" height="60"></canvas></div>
+                        </div>
+                    </div>
+
+                    @section scripts
+                    {
+                        <script type="text/javascript">
+                            $(document).ready(function () {
+
+                                firstchart();
+                                SecondChart();
+
+
+                            });
+
+
+                            function firstchart() {
+                                ///first code
+                                debugger
+                                var ctx = document.getElementById('myChart').getContext('2d');
+			                    var workloadChart = new Chart(ctx, {
+                                    type: 'doughnut',
+                                data: {
+                                    labels: @Html.Raw(Json.Encode(ViewBag.labeldata)),
+                                    datasets: [{
+                                        data: @Html.Raw(Json.Encode(ViewBag.TotalOrder)),
+                                        backgroundColor: [
+                                            'rgba(255, 99, 132, 0.2)',  // Red
+                                            'rgba(54, 162, 235, 0.2)',  // Blue
+                                            'rgba(255, 206, 86, 0.2)',  // Yellow
+                                            'rgba(75, 192, 192, 0.2)',  // Green
+                                            'rgba(153, 102, 255, 0.2)', // Purple
+                                            'rgba(255, 99, 132, 0.8)',   // Red
+                                            'rgba(54, 162, 235, 0.8)',   // Blue
+                                            'rgba(255, 206, 86, 0.8)',   // Yellow
+                                            'rgba(75, 192, 192, 0.8)',   // Green
+                                            'rgba(153, 102, 255, 0.8)'  // Purple
+                                        ],
+                                        borderColor: [
+                                            'rgba(255, 99, 132, 1)',  // Red
+                                            'rgba(54, 162, 235, 1)',  // Blue
+                                            'rgba(255, 206, 86, 1)',  // Yellow
+                                            'rgba(75, 192, 192, 1)',  // Green
+                                            'rgba(153, 102, 255, 1)', // Purple
+                                            'rgba(255, 99, 132, 1)',   // Red
+                                            'rgba(54, 162, 235, 1)',   // Blue
+                                            'rgba(255, 206, 86, 1)',   // Yellow
+                                            'rgba(75, 192, 192, 1)',   // Green
+                                            'rgba(153, 102, 255, 1)'  // Purple
+                                        ],
+                                        borderWidth: 1
+                                    }]
+                                },
+                                options: {
+                                    responsive: true,
+                                    plugins: {
+                                        legend: {
+                                            position: 'top',
+                                        },
+                                        title: {
+                                            display: false,
+                                            text: 'Workload Distribution'
+                                        }
+                                    }
+                                }
+                            });
+                            }
+
+                            function SecondChart() {
+                                //second chart
+                                debugger
+                                var ctx = document.getElementById('myChart2').getContext('2d');
+			                    var workloadChart = new Chart(ctx, {
+                                    type: 'doughnut',
+                                data: {
+                                    labels: @Html.Raw(Json.Encode(ViewBag.labeldata1)),
+                                    datasets: [{
+                                        data: @Html.Raw(Json.Encode(ViewBag.totalOrder1)),
+                                        backgroundColor: [
+                                            'rgba(255, 99, 132, 0.2)',  // Red
+                                            'rgba(54, 162, 235, 0.2)',  // Blue
+                                            'rgba(255, 206, 86, 0.2)',  // Yellow
+                                            'rgba(75, 192, 192, 0.2)',  // Green
+                                            'rgba(153, 102, 255, 0.2)', // Purple
+                                            'rgba(255, 99, 132, 0.8)',   // Red
+                                            'rgba(54, 162, 235, 0.8)',   // Blue
+                                            'rgba(255, 206, 86, 0.8)',   // Yellow
+                                            'rgba(75, 192, 192, 0.8)',   // Green
+                                            'rgba(153, 102, 255, 0.8)'  // Purple
+                                        ],
+                                        borderColor: [
+                                            'rgba(255, 99, 132, 1)',  // Red
+                                            'rgba(54, 162, 235, 1)',  // Blue
+                                            'rgba(255, 206, 86, 1)',  // Yellow
+                                            'rgba(75, 192, 192, 1)',  // Green
+                                            'rgba(153, 102, 255, 1)', // Purple
+                                            'rgba(255, 99, 132, 1)',   // Red
+                                            'rgba(54, 162, 235, 1)',   // Blue
+                                            'rgba(255, 206, 86, 1)',   // Yellow
+                                            'rgba(75, 192, 192, 1)',   // Green
+                                            'rgba(153, 102, 255, 1)'  // Purple
+                                        ],
+                                        borderWidth: 1
+                                    }]
+                                },
+                                options: {
+                                    responsive: true,
+                                    plugins: {
+                                        legend: {
+                                            position: 'top',
+                                        },
+                                        title: {
+                                            display: false,
+                                            text: 'Workload Distribution'
+                                        }
+                                    }
+                                }
+                            });
+                            }
+
+
+                        </script>
+                    }
+
+                    <style>
+                        .parentDiv {
+                            display: block;
+                            height: 110px;
+                            width: 400px;
+                            font-size: 30px;
+                        }
+
+                        /* To set icon at the right side of the div*/
+                        .icon {
+                            margin-left: 10px;
+                            float: right;
+                        }
+                    </style>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<style>
+    /*Start Card Animation*/
+    .CardMouseEffect {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .CardMouseEffect:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 20px rgba(0,0,0,0.3);
+        }
+    /*End Card Animation*/
+    /* start Insp Summry Call detail */
+    .stat-item {
+        flex: 1 1 120px; /* flex-grow, flex-shrink, base width */
+        min-width: 100px; /* prevent it from getting too small */
+        margin: 5px;
+    }
+
+        .stat-item h6 {
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-item h5 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+    /*end Insp Summry Call detail*/
+    /* start Engg end Insp Call*/
+
+    /* Regular CSS works as usual */
+    .dashboard-card {
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .dashboard-card .card-body {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    #CallsChart {
+        max-height: 320px;
+        min-height: 260px;
+    }
+
+    .call-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 80%;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    .call-item {
+        display: flex;
+        align-items: center;
+        background: #f8f9fa;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border-left: 4px solid #007bff;
+        transition: 0.3s;
+    }
+
+        .call-item:hover {
+            background: #eef4ff;
+        }
+
+        .call-item .label {
+            flex: 1;
+            font-weight: 600;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .call-item .count {
+            flex: 0 0 auto;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+            text-align: right;
+        }
+
+    /* -------- MEDIA QUERY -------- */
+    @@media (max-width: 576px) {
+        .dashboard-card {
+            min-height: 380px;
+        }
+
+        #CallsChart {
+            min-height: 220px;
+        }
+       
+    }
+    .chart-wrapper {
+        width: 100%;
+        height: 300px; /* or use min-height: 200px; for responsive scaling */
+    }
+    /*end Engg end Insp Call*/
+    .ui-datepicker-calendar {
+        display: none;
+    }
+
+    .dtpInsp {
+        border: 1px solid #032980;
+        border-radius: 5px;
+        padding: 5px;
+        /* Add any additional styles you want */
+    }
+</style>
+<script src="~/Content/vendor/jquery/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        //Search inside Supplier
+        $('#SupplierID').select2({
+            allowClear: true
+        });
+        //start Engg Inspection Call
+        $('#EnggFromDate, #EnggToDate').on('change', function () {
+            debugger
+            var fromDate = $('#EnggFromDate').val();
+            var toDate = $('#EnggToDate').val();
+            var enggId = $('#EngineerID').val();
+
+            // Only call if both dates selected
+            if (fromDate && toDate) {
+                $.ajax({
+                    url: '/Home/GetEnggCallDetailsByDate', // update controller name if needed
+                    type: 'GET',
+                    data: { EngineerId: enggId, FromDate: fromDate, ToDate: toDate },
+                    beforeSend: function () {
+                        // Show loader
+                        $('#loader').show();
+                    },
+                    success: function (response) {
+                        debugger
+
+                        $('#EnggAcceptedCalls').text(response.enggAcceptedCalls);
+                        $('#EnggRejectedCalls').text(response.enggRejectedCalls);
+                        $('#EnggReworkCalls').text(response.enggReworkCalls);
+                        $('#EnggWaiverCalls').text(response.enggWaiverCalls);
+                        $('#EnggAttendedCalls').text(response.enggAttendedCalls);
+
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    },
+                    complete: function () {
+                        // Hide loader (always runs after success or error)
+                        $('#loader').hide();
+                    }
+                });
+            } else if (!fromDate && !toDate) {
+
+                $.ajax({
+                    url: '/Home/GetDefaultEnggCallDetails', // update controller name if needed
+                    type: 'GET',
+                    beforeSend: function () {
+                        $('#loader').show(); // show loader
+                    },
+                    data: { EngineerId: enggId },
+                    success: function (response) {
+                        debugger
+                        $('#EnggAcceptedCalls').text(response.enggAcceptedCalls);
+                        $('#EnggRejectedCalls').text(response.enggRejectedCalls);
+                        $('#EnggReworkCalls').text(response.enggReworkCalls);
+                        $('#EnggWaiverCalls').text(response.enggWaiverCalls);
+                        $('#EnggAttendedCalls').text(response.enggAttendedCalls);
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    },
+                    complete: function () {
+                        $('#loader').hide(); // hide loader
+                    }
+                });
+            }
+            else {
+                // Do nothing — user still picking date range
+            }
+        });
+        $('#EngineerID').change(function () {
+            var enggId = $(this).val(); // Get the selected value (UserID)
+            var fromDate = $('#EnggFromDate').val();
+            var toDate = $('#EnggToDate').val();
+            $.ajax({
+                url: '/Home/GetInspAnalysisByEngineer', // update controller name if needed
+                type: 'GET',
+                data: { EngineerID: enggId, FromDate: fromDate, ToDate: toDate },
+                beforeSend: function () {
+                    // Show loader
+                    $('#loader').show();
+                },
+                success: function (response) {
+                    debugger
+
+                    $('#EnggAcceptedCalls').text(response.enggAcceptedCalls);
+                    $('#EnggRejectedCalls').text(response.enggRejectedCalls);
+                    $('#EnggReworkCalls').text(response.enggReworkCalls);
+                    $('#EnggWaiverCalls').text(response.enggWaiverCalls);
+                    $('#EnggAttendedCalls').text(response.enggAttendedCalls);
+                },
+                error: function () {
+                    alert('Error loading data');
+                },
+                complete: function () {
+                    // Hide loader (always runs after success or error)
+                    $('#loader').hide();
+                }
+            });
+        });
+        //End Engg Inspection Call
+        //start supplier insp summry
+        $('#frm_Date, #to_Date').on('change', function () {
+            debugger
+            var fromDate = $('#frm_Date').val();
+            var toDate = $('#to_Date').val();
+            // Only call if both dates selected
+            if (fromDate && toDate) {
+
+                var from = new Date(fromDate);
+                var to = new Date(toDate);
+                var options = { month: 'short' }; // just month name
+                var fromMonth = from.toLocaleDateString('en-US', options);
+                var toMonth = to.toLocaleDateString('en-US', options);
+                var displayText = "";
+                if (from.getFullYear() === to.getFullYear()) {
+                    displayText = fromMonth + " - " + toMonth + " " + from.getFullYear();
+                } else {
+                    displayText = fromMonth + " " + from.getFullYear() + " - " + toMonth + " " + to.getFullYear();
+                }
+                $('#analysisTitle').text('Inspection Analysis : (' + displayText + ')');
+
+                $.ajax({
+                    url: '/Home/GetSuppInspAnalysisByDate', // update controller name if needed
+                    type: 'GET',
+                    data: { FromDate: fromDate, ToDate: toDate },
+                    beforeSend: function () {
+                        // Show loader
+                        $('#loader').show();
+                    },
+                    success: function (response) {
+                        debugger
+
+                        $('#raisedCalls').text(response.raisedCalls);
+                        $('#waiverCalls').text(response.waiverCalls);
+                        $('#acceptedCalls').text(response.acceptedCalls);
+                        $('#rejectedCalls').text(response.rejectedCalls);
+                        $('#attendedCalls').text(response.attendedCalls);
+                        $('#reworkCalls').text(response.reworkCalls);
+                        $('#rejectPercent').text(response.rejectPercent);
+                        $('#reworkPercent').text(response.reworkPercent);
+                        $('#totalInspectedQty').text(response.totalInspectedQty);
+                        $('#totalRejectedQty').text(response.totalRejectedQty);
+                        $('#totalReworkQty').text(response.totalReworkQty);
+                        $('#rejectedQtyPercent').text(response.rejectedQtyPercent);
+                        $('#reworkQtyPercent').text(response.reworkQtyPercent);
+                        $('#avgAgingDays').text(response.avgAgingDays);
+                        var tbody = $('#RejectiondataTable tbody');
+                        tbody.empty();
+                        var list = response.RejectionList;
+                        if (list && list.length > 0) {
+                            $.each(list, function (i, item) {
+                                tbody.append('<tr>' +
+                                    '<td>' + (item.RejReason ?? '') + '</td>' +
+                                    '<td>' + item.SumOfRejInspCall + '</td>' +
+                                    '<td>' + item.SumOfRejQty + '</td>' +
+                                    '</tr>');
+                            });
+                        } else {
+                            tbody.append('<tr><td colspan="3" class="text-muted">No data available</td></tr>');
+                        }
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    },
+                    complete: function () {
+                        // Hide loader (always runs after success or error)
+                        $('#loader').hide();
+                    }
+                });
+            } else if (!fromDate && !toDate) {
+                var now = new Date();
+                var currentMonth = now.toLocaleString('en-US', { month: 'short' });
+                var currentYear = now.getFullYear();
+                var monthYear = currentMonth + " - " + currentYear;
+                $('#analysisTitle').text('Inspection Analysis : (' + monthYear + ')');
+
+                $.ajax({
+                    url: '/Home/GetSuppDefaultInspAnalysis', // update controller name if needed
+                    type: 'GET',
+                    beforeSend: function () {
+                        $('#loader').show(); // show loader
+                    },
+                    //data: { SupplierId: supplierId },
+                    success: function (response) {
+                        debugger
+                        $('#raisedCalls').text(response.raisedCalls);
+                        $('#waiverCalls').text(response.waiverCalls);
+                        $('#acceptedCalls').text(response.acceptedCalls);
+                        $('#rejectedCalls').text(response.rejectedCalls);
+                        $('#attendedCalls').text(response.attendedCalls);
+                        $('#reworkCalls').text(response.reworkCalls);
+                        $('#rejectPercent').text(response.rejectPercent);
+                        $('#reworkPercent').text(response.reworkPercent);
+                        $('#totalInspectedQty').text(response.totalInspectedQty);
+                        $('#totalRejectedQty').text(response.totalRejectedQty);
+                        $('#totalReworkQty').text(response.totalReworkQty);
+                        $('#rejectedQtyPercent').text(response.rejectedQtyPercent);
+                        $('#reworkQtyPercent').text(response.reworkQtyPercent);
+                        $('#avgAgingDays').text(response.avgAgingDays);
+                        var tbody = $('#RejectiondataTable tbody');
+                        tbody.empty();
+                        var list = response.RejectionList;
+                        if (list && list.length > 0) {
+                            $.each(list, function (i, item) {
+                                tbody.append('<tr>' +
+                                    '<td>' + (item.RejReason ?? '') + '</td>' +
+                                    '<td>' + item.SumOfRejInspCall + '</td>' +
+                                    '<td>' + item.SumOfRejQty + '</td>' +
+                                    '</tr>');
+                            });
+                        } else {
+                            tbody.append('<tr><td colspan="3" class="text-muted">No data available</td></tr>');
+                        }
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    },
+                    complete: function () {
+                        $('#loader').hide(); // hide loader
+                    }
+                });
+            }
+            else {
+                // Do nothing — user still picking date range
+            }
+        });
+        //end supplier insp summry
+        $('#btnExcel').click(function () {
+            var supplierId = $('#SupplierID').val();
+            var fromDate = $('#mindate').val();
+            var toDate = $('#maxdate').val();
+
+            window.location.href = '/Home/GenerateInspAnalysisReport'
+                + '?SupplierId=' + supplierId
+                + '&FromDate=' + fromDate
+                + '&ToDate=' + toDate;
+        });
+        $('#SupplierID').change(function () {
+            var supplierId = $(this).val(); // Get the selected value (UserID)
+            var fromDate = $('#mindate').val();
+            var toDate = $('#maxdate').val();
+            $.ajax({
+                url: '/Home/GetInspAnalysisBySupplier', // update controller name if needed
+                type: 'GET',
+                data: { SupplierId: supplierId, FromDate: fromDate, ToDate: toDate },
+                beforeSend: function () {
+                    // Show loader
+                    $('#loader').show();
+                },
+                success: function (response) {
+                    debugger
+
+                    $('#raisedCalls').text(response.raisedCalls);
+                    $('#waiverCalls').text(response.waiverCalls);
+                    $('#acceptedCalls').text(response.acceptedCalls);
+                    $('#rejectedCalls').text(response.rejectedCalls);
+                    $('#attendedCalls').text(response.attendedCalls);
+                    $('#reworkCalls').text(response.reworkCalls);
+                    $('#rejectPercent').text(response.rejectPercent);
+                    $('#reworkPercent').text(response.reworkPercent);
+                    $('#totalInspectedQty').text(response.totalInspectedQty);
+                    $('#totalRejectedQty').text(response.totalRejectedQty);
+                    $('#totalReworkQty').text(response.totalReworkQty);
+                    $('#rejectedQtyPercent').text(response.rejectedQtyPercent);
+                    $('#reworkQtyPercent').text(response.reworkQtyPercent);
+                    $('#avgAgingDays').text(response.avgAgingDays);
+                    var tbody = $('#RejectiondataTable tbody');
+                    tbody.empty();
+                    var list = response.RejectionList;
+                    if (list && list.length > 0) {
+                        $.each(list, function (i, item) {
+                            tbody.append('<tr>' +
+                                '<td>' + (item.RejReason ?? '') + '</td>' +
+                                '<td>' + item.SumOfRejInspCall + '</td>' +
+                                '<td>' + item.SumOfRejQty + '</td>' +
+                                '</tr>');
+                        });
+                    } else {
+                        tbody.append('<tr><td colspan="3" class="text-muted">No data available</td></tr>');
+                    }
+                },
+                error: function () {
+                    alert('Error loading data');
+                },
+                complete: function () {
+                    // Hide loader (always runs after success or error)
+                    $('#loader').hide();
+                }
+            });
+        });
+        debugger
+        $('#mindate, #maxdate').on('change', function () {
+            debugger
+            var fromDate = $('#mindate').val();
+            var toDate = $('#maxdate').val();
+            var supplierId = $('#SupplierID').val();
+
+            // Only call if both dates selected
+            if (fromDate && toDate) {
+                //var url = '/Home/Index?FromDate=' + fromDate + '&ToDate=' + toDate;
+                //window.location.href = url;
+                var from = new Date(fromDate);
+                var to = new Date(toDate);
+                var options = { month: 'short' }; // just month name
+                var fromMonth = from.toLocaleDateString('en-US', options);
+                var toMonth = to.toLocaleDateString('en-US', options);
+                var displayText = "";
+                if (from.getFullYear() === to.getFullYear()) {
+                    displayText = fromMonth + " - " + toMonth + " " + from.getFullYear();
+                } else {
+                    displayText = fromMonth + " " + from.getFullYear() + " - " + toMonth + " " + to.getFullYear();
+                }
+                $('#analysisTitle').text('Inspection Analysis : (' + displayText + ')');
+
+                $.ajax({
+                    url: '/Home/GetInspAnalysisByDate', // update controller name if needed
+                    type: 'GET',
+                    data: { SupplierId: supplierId, FromDate: fromDate, ToDate: toDate },
+                    beforeSend: function () {
+                        // Show loader
+                        $('#loader').show();
+                    },
+                    success: function (response) {
+                        debugger
+
+                        $('#raisedCalls').text(response.raisedCalls);
+                        $('#waiverCalls').text(response.waiverCalls);
+                        $('#acceptedCalls').text(response.acceptedCalls);
+                        $('#rejectedCalls').text(response.rejectedCalls);
+                        $('#attendedCalls').text(response.attendedCalls);
+                        $('#reworkCalls').text(response.reworkCalls);
+                        $('#rejectPercent').text(response.rejectPercent);
+                        $('#reworkPercent').text(response.reworkPercent);
+                        $('#totalInspectedQty').text(response.totalInspectedQty);
+                        $('#totalRejectedQty').text(response.totalRejectedQty);
+                        $('#totalReworkQty').text(response.totalReworkQty);
+                        $('#rejectedQtyPercent').text(response.rejectedQtyPercent);
+                        $('#reworkQtyPercent').text(response.reworkQtyPercent);
+                        $('#avgAgingDays').text(response.avgAgingDays);
+                        var tbody = $('#RejectiondataTable tbody');
+                        tbody.empty();
+                        var list = response.RejectionList;
+                        if (list && list.length > 0) {
+                            $.each(list, function (i, item) {
+                                tbody.append('<tr>' +
+                                    '<td>' + (item.RejReason ?? '') + '</td>' +
+                                    '<td>' + item.SumOfRejInspCall + '</td>' +
+                                    '<td>' + item.SumOfRejQty + '</td>' +
+                                    '</tr>');
+                            });
+                        } else {
+                            tbody.append('<tr><td colspan="3" class="text-muted">No data available</td></tr>');
+                        }
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    },
+                    complete: function () {
+                        // Hide loader (always runs after success or error)
+                        $('#loader').hide();
+                    }
+                });
+            } else if (!fromDate && !toDate) {
+                var now = new Date();
+                var currentMonth = now.toLocaleString('en-US', { month: 'short' });
+                var currentYear = now.getFullYear();
+                var monthYear = currentMonth + " - " + currentYear;
+                $('#analysisTitle').text('Inspection Analysis : (' + monthYear + ')');
+
+                $.ajax({
+                    url: '/Home/GetDefaultInspAnalysis', // update controller name if needed
+                    type: 'GET',
+                    beforeSend: function () {
+                        $('#loader').show(); // show loader
+                    },
+                    data: { SupplierId: supplierId },
+                    success: function (response) {
+                        debugger
+                        $('#raisedCalls').text(response.raisedCalls);
+                        $('#waiverCalls').text(response.waiverCalls);
+                        $('#acceptedCalls').text(response.acceptedCalls);
+                        $('#rejectedCalls').text(response.rejectedCalls);
+                        $('#attendedCalls').text(response.attendedCalls);
+                        $('#reworkCalls').text(response.reworkCalls);
+                        $('#rejectPercent').text(response.rejectPercent);
+                        $('#reworkPercent').text(response.reworkPercent);
+                        $('#totalInspectedQty').text(response.totalInspectedQty);
+                        $('#totalRejectedQty').text(response.totalRejectedQty);
+                        $('#totalReworkQty').text(response.totalReworkQty);
+                        $('#rejectedQtyPercent').text(response.rejectedQtyPercent);
+                        $('#reworkQtyPercent').text(response.reworkQtyPercent);
+                        $('#avgAgingDays').text(response.avgAgingDays);
+                        var tbody = $('#RejectiondataTable tbody');
+                        tbody.empty();
+                        var list = response.RejectionList;
+                        if (list && list.length > 0) {
+                            $.each(list, function (i, item) {
+                                tbody.append('<tr>' +
+                                    '<td>' + (item.RejReason ?? '') + '</td>' +
+                                    '<td>' + item.SumOfRejInspCall + '</td>' +
+                                    '<td>' + item.SumOfRejQty + '</td>' +
+                                    '</tr>');
+                            });
+                        } else {
+                            tbody.append('<tr><td colspan="3" class="text-muted">No data available</td></tr>');
+                        }
+                    },
+                    error: function () {
+                        alert('Error loading data');
+                    },
+                    complete: function () {
+                        $('#loader').hide(); // hide loader
+                    }
+                });
+            }
+            else {
+                // Do nothing — user still picking date range
+            }
+        });
+                    debugger
+                    $("#datepicker").datepicker({
+                        dateFormat: "mm/yy",
+                        changeMonth: true,
+                        changeYear: true,
+                        showButtonPanel: true,
+                        onChangeMonthYear: function (year, month, inst) {
+                            debugger
+                            var selectedMonth = month;
+                            var selectedYear = year;
+                            var formattedDate = ('0' + selectedMonth).slice(-2) + '/' + selectedYear; // Format month and year (e.g., "01/2022")
+                            $("#datepicker").val(formattedDate);
+                            fetchDataByMonthYear(selectedMonth, selectedYear);
+
+                        }
+
+                    });
+                });
+                $("#datepicker").val("Select Month - Year");
+                function fetchDataByMonthYear(month, year) {
+                    $.ajax({
+                        url: '@Url.Action("DataByMonthYear", "Home")',
+                        type: 'GET',
+                        data: { month: month, year: year },
+                        success: function (response) {
+                            debugger
+                            // Handle the response
+                            if (response.TotalList !== null && response.TotalList !== undefined) {
+                                $("#vtlClass").text(response.TotalList);
+                            } else {
+                                $("#vtlClass").text("0");
+                            }
+                            if (response.PendingList !== null && response.PendingList !== undefined) {
+                                $("#ptlClass").text(response.PendingList);
+                            } else {
+                                $("#ptlClass").text("0");
+                            }
+                            if (response.Allocated !== null && response.Allocated !== undefined) {
+                                $("#acClass").text(response.Allocated);
+                            } else {
+                                $("#acClass").text("0");
+                            }
+                            if (response.Reworked !== null && response.Reworked !== undefined) {
+                                $("#rdClass").text(response.Reworked);
+                            } else {
+                                $("#rdClass").text("0");
+                            }
+                            if (response.Approved !== null && response.Approved !== undefined) {
+                                $("#appClass").text(response.Approved);
+                            } else {
+                                $("#appClass").text("0");
+                            }
+                            if (response.RejectedList !== null && response.RejectedList !== undefined) {
+                                $("#rjList").text(response.RejectedList);
+                            } else {
+                                $("#rjList").text("0");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            // Handle errors
+                            console.error(xhr.responseText);
+                        }
+                    });
+                }
+</script>
+

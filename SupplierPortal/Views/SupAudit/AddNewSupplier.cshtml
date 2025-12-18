@@ -1,0 +1,131 @@
+﻿@{
+    ViewBag.Title = "Add New Supplier";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("AddNewSupplier", "SupAudit", FormMethod.Post))
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.AntiForgeryToken()
+   
+    <div class="content-wrapper">
+        <div class="container-scroller">
+             <div align="right">
+                <p class="col-sm-2 border-left-primary bg-white" align="left" style="margin-right:5px;padding:5px;">
+                    @Html.ActionLink("Back to List", "NewSupplierList", null, new { @class = "text-primary" })
+                </p>
+            </div>
+            <div class="card border-0 col-md-12">
+                <div class="card-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Supplier Name", "Supplier Name", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("UserName", null, new { @id = "UserName", @class = "form-control form-control-sm",@autocomplete="off" })
+                                               @Html.ValidationMessage("UserName", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Address 1", "Address 1", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextArea("Address1", null, new { @id = "Address1", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("Address1", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                      <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Address 2", "Address 2", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextArea("Address2", null, new { @id = "Address2", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("Address2", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Address 3", "Address 3", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextArea("Address3", null, new { @id = "Address3", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("Address3", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Address 4", "Address 4", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextArea("Address4", null, new { @id = "Address4", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("Address4", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                      <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("ZipCode", "ZipCode", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("ZipCode", null, new { @id = "ZipCode", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("ZipCode", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                              @Html.Label("City", "City", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("City", null, new { @id = "City", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("City", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                              @Html.Label("State", "State", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("State", null, new { @id = "State", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("State", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                      <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Country", "Country", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("Country", null, new { @id = "Country", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("Country", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                              @Html.Label("EmailID", "EmailID", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("EmailID", null, new { @id = "EmailID", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("EmailID", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                              @Html.Label("Password", "Password", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextBox("Password", null, new { @id = "Password", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("Password", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group col-md-12">
+            <div class="col-md-offset-2 col-md-12" align="center">
+                <input type="submit" value="Save" class="btn btn-sm  btn-outline-primary col-sm-2 font" />
+            </div>
+        </div>
+    </div>
+    
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@section scripts{
+    <script type="text/javascript">
+        
+     
+ 
+   
+  
+    </script>
+}
+
+

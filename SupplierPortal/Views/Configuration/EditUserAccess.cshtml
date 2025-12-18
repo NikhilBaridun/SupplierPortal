@@ -1,0 +1,66 @@
+﻿@model  List<SUP_CORE.EFModel.UserAccessMaster>
+@using SUP_CORE.EFModel;
+
+@{
+    ViewBag.Title = "Edit User Access";
+
+}
+
+<div class="content-wrapper">
+    <div class="container-scroller">
+        <div class="card border-0">
+            <div class="card-body ">
+                <h5 class="font-weight-bold" style="margin-top:5px;">Select Role</h5>
+                @Html.DropDownList("UserList", null, "-Select-", htmlAttributes: new { @class = "form-control" })
+                <div id="formEditUserAccess">
+
+                </div>
+                @section Scripts {
+                    @Scripts.Render("~/bundles/jqueryval")
+
+                    <script>
+                        $(document).ready(function () {
+                            $("#UserList").select2().show();
+                        });
+                        $(function () {
+                            $("#UserList").change(function () {
+                                debugger
+                                var RoleID = $("#UserList option:selected").val();
+                                if (RoleID != null || RoleID != undefined) {
+                                    $.ajax({
+                                        type: "POST",
+                                        url: "/Configuration/GetUserAccessDetails",
+                                        data: { "RoleID": RoleID },
+                                        //contentType: "application/json; charset=utf-8",
+                                        dataType: "html",
+                                        success: function (response) {
+                                            $("#formEditUserAccess").html(response);
+                                        }
+                                    });
+
+                                }
+                            });
+
+
+                        });
+
+                        function edituseraccessform() {
+                            var data = $("#userAccessForm").serialize();
+                            $.ajax({
+                                type: "POST",
+                                url: "/Configuration/EditUserAccess",
+                                data: data,
+                                //contentType: "application/json; charset=utf-8",
+                                dataType: "html",
+                                success: function (response) {
+                                    $("#formEditUserAccess").html(response);
+                                    alert("Updated Successfully!!!")
+                                }
+                            });
+                        }
+                    </script>
+                }
+            </div>
+        </div>
+    </div>
+</div>

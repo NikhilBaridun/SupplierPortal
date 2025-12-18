@@ -1,0 +1,282 @@
+﻿@model SUP_CORE.EFModel.SupplierAuditMasters
+
+@{
+    ViewBag.Title = "Create Supplier Audit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("Create", "SupAudit", FormMethod.Post))
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.AntiForgeryToken()
+   
+    <div class="content-wrapper">
+        <div class="container-scroller">
+             <div align="right">
+                <p class="col-sm-2 border-left-primary bg-white" align="left" style="margin-right:5px;padding:5px;">
+                    @Html.ActionLink("Back to List", "Index", null, new { @class = "text-primary" })
+                </p>
+            </div>
+            <div class="card border-0 col-md-12">
+                <div class="card-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Select Supplier", "Select Supplier", htmlAttributes: new { @class = "control-label " })
+                                             @Html.DropDownListFor(model => model.SupplierName, ViewBag.SupplierList as SelectList, "-Select-", new { @id = "SupplierId", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                               @Html.ValidationMessage("SupplierName", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Product Category", "Product Category", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("ProdCatName", null, new { @id = "ProdCat", @class = "form-control form-control-sm",@autocomplete="off" })
+                                        @Html.ValidationMessage("ProdCatName", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                      <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Assessment Date", "Assessment Date", htmlAttributes: new { @class = "control-label " })
+                                           @Html.TextBox("AssessmentDate", null, new { @class = "form-control form-control-sm", type = "date", placeholder = "Date", @id = "AssessmentDate" })
+                                    @Html.ValidationMessage("AssessmentDate", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Overall Contact Person", "Overall Contact Person", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("ContactPerson", null, new { @id = "ContactPerson", @class = "form-control form-control-sm",@autocomplete="off" })
+                                          @Html.ValidationMessage("ContactPerson", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Email", "Email", htmlAttributes: new { @class = "control-label " }) 
+                                                <a href="#" class="attachment-icon" data-toggle="modal" data-target="#AddEmailModal">
+  <i class="fas fa-paperclip"></i>
+</a>
+                                            @Html.TextBox("Email", null, new { @id = "EmailId", @class = "form-control form-control-sm",@autocomplete="off" })
+                                    @Html.ValidationMessage("Email", "", new { @class = "text-danger small font-weight-bold" })
+                                            <!-- Button to trigger modal -->
+                                                
+
+                                                <!-- Modal structure -->
+<div class="modal fade" id="AddEmailModal" tabindex="-1" role="dialog" aria-labelledby="AddEmailModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="AddEmailModalLabel">Add Email</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="NewEmail" class="form-control form-control-sm" placeholder="Enter email" autocomplete="off">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" id="AddEmailBtn">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Supplier Address", "Supplier Address", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextArea("SupplierAddress", null, new { @id = "SuppAddress", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                             @Html.ValidationMessage("SupplierAddress", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                      <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Phone Number", "Phone Number", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("MobileNo", null, new { @id = "MobileNo", @class = "form-control form-control-sm",@autocomplete="off", maxlength = 10, oninput = "this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);" })
+                                            @Html.ValidationMessage("MobileNo", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                                @Html.Label("Select Purchaser", "Select Purchaser", htmlAttributes: new { @class = "control-label " })
+                                            @Html.DropDownListFor(model => model.Purchaser, ViewBag.PurchaserList as SelectList, "-Select-", new { @id = "PurchaserId", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                                 @Html.ValidationMessage("Purchaser", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Audities Name", "Audities Name", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("AuditiesName", null, new { @id = "AuditiesId", @class = "form-control form-control-sm",@autocomplete="off" })
+                                           @Html.ValidationMessage("AuditiesName", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Auditors Name", "Auditors Name", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("AuditorName", null, new { @id = "AuditorsId", @class = "form-control form-control-sm",@autocomplete="off" })
+                                            @Html.ValidationMessage("AuditorName", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                       
+                                    
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Document Number", "Document Number", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("DocumentNo", "FR-IQA-050", new { id = "DocNoId", @class = "form-control form-control-sm", @autocomplete = "off", @readonly = "readonly" })
+                                            @Html.ValidationMessage("DocumentNo", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Revision No", "Revision No", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("RevisionNo", 00, new { @id = "RevisionId", @class = "form-control form-control-sm",@autocomplete="off", @readonly = "readonly" })
+                                            @Html.ValidationMessage("RevisionNo", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Date", "Date", htmlAttributes: new { @class = "control-label " })
+                                            @Html.TextBox("SDate", null, new { @class = "form-control form-control-sm", type = "date", placeholder = "Date", @id = "DateVal" })
+                                           @Html.ValidationMessage("SDate", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                             @Html.Label("Auditor Comment", "Auditor Comment", htmlAttributes: new { @class = "control-label " })
+                                             @Html.TextArea("AuditorComment", null, new { @id = "AuditorCommentId", @class = "form-control form-control-sm", @autocomplete = "off" })
+
+                                        </div>
+                                    </div>
+                                     <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.Label("Engineering Manager Required", "Engineering Manager Required", htmlAttributes: new { @class = "control-label " })
+                                                <div class="form-group text-center mt-3">
+                                                    @Html.CheckBox("IsEnggMngReq", false, new { @id = "IsEnggMngReq", @class = "form-check-input",@autocomplete="off" })
+                                                </div>
+                                                 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                         <div class="form-group">
+                                            @Html.Label("Quality Manager Required", "Quality Manager Required", htmlAttributes: new { @class = "control-label " })
+                                                <div class="form-group text-center mt-3">
+                                                    @Html.CheckBox("IsQltyMngReq", false, new { @id = "IsQltyMngReq", @class = "form-check-input",@autocomplete="off" })
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group col-md-12">
+            <div class="col-md-offset-2 col-md-12" align="center">
+                <input type="submit" value="Save" class="btn btn-sm  btn-outline-primary col-sm-2 font" />
+            </div>
+        </div>
+    </div>
+    
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@section scripts{
+    <script type="text/javascript">
+        
+        $(document).ready(function () {
+            // Handle click on attachment icon to open modal
+            $(".attachment-icon").click(function (e) {
+                e.preventDefault(); // Prevent default link behavior (optional)
+
+                // Optional: Clear previous input if needed
+                $("#NewEmail").val('');
+
+                // Show modal
+                $("#AddEmailModal").modal('show');
+            });
+
+            // Handle click on "Add" button inside modal
+            $("#AddEmailBtn").click(function () {
+                debugger
+                var newEmail = $("#NewEmail").val().trim();
+                if (newEmail != "") {
+                    debugger
+                    var currentEmails = $("#EmailId").val();
+                    if (currentEmails != "") {
+                        currentEmails += "; " + newEmail;
+                    } else {
+                        currentEmails = newEmail;
+                    }
+                    $("#EmailId").val(currentEmails);
+                    $("#AddEmailModal").modal('hide'); // Hide modal after adding email
+                    $("#NewEmail").val(''); // Clear input field for next use (optional)
+                }
+            });
+           
+        });
+       
+    $(document).ready(function () {
+        $('#SupplierId').select2({
+            placeholder: '-Select-',
+            allowClear: true, // Optional: Allow clear selection
+            width: '100%' // Optional: Adjust the width as needed
+        });
+        $('#PurchaserId').select2({
+            placeholder: '-Select-',
+            allowClear: true, // Optional: Allow clear selection
+            width: '100%' // Optional: Adjust the width as needed
+        });
+    });
+    $(document).ready(function () {
+        // set default current date
+        debugger
+        var currentDate = new Date().toISOString().slice(0, 10);
+        $('#AssessmentDate').val(currentDate);
+        $('#DateVal').val(currentDate);
+    });
+    $(document).ready(function () {
+        //get Supplierdata
+        $('#SupplierId').change(function () {
+            debugger
+            var selectedId = $(this).val();
+            $.ajax({
+                url: "/SupAudit/GetSupplierDetails",
+                type: 'GET',
+                data: { id: selectedId },
+                dataType: 'json',
+                success: function (response) {
+                    debugger
+                    if (response.Data != "") {
+                        $('#SuppAddress').val(response.Data.AddressData);
+                        $('#EmailId').val(response.Data.EmailData);
+
+                    }
+                    else {
+                        alert("Data Not Found");
+                    }
+                }
+            });
+        });
+        $('#ContactPerson').on('input', function () {
+            var contactPersonValue = $(this).val(); // Get value of ContactPerson textbox
+            $('#AuditiesId').val(contactPersonValue); // Set value of Purchaser textbox
+        });
+    });
+    function ApplicablevalidateInput(input) {
+        // Remove any non-numeric characters
+        input.value = input.value.replace(/[^01]/g, '');
+    }
+  
+</script>
+}
+
+

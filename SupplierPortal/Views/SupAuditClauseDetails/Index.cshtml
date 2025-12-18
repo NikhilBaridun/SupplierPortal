@@ -1,0 +1,91 @@
+﻿@model IEnumerable<SUP_CORE.EFModel.SupAuditClauseDetail>
+
+@{
+    ViewBag.Title = "Audit Clause Details List";
+}
+
+<div id="content">
+    <!-- Begin Page Content -->
+    <div class="container-fluid">
+        <!-- DataTales Example -->
+        <div class="card border-0 mb-4">
+            <div class="card-body">
+                <p class="col-sm-2 border-left-primary bg-whiteDark" align="left" style="margin-top:10px;padding:5px;">
+                    @Html.ActionLink("Create New", "Create", null, new { @class = "text-primary" })
+                </p>
+
+                <div class="table-responsive font">
+                    <table class="table" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr class="text-nowrap" style="color:black">
+                                <th>Actions</th>
+                                <th>Clause Name</th>
+                                <th>Clause Tag</th>
+                                <th>Description</th>
+                                <th>Evaluation Critera</th>
+                                <th>Max Score</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="nowrap small">
+                                    <td>
+                                        @Html.ActionLink("Edit", "Edit", "SupAuditClauseDetails", new { id = item.Id }, new { @class = "badge badge-primary" }) |
+                                        @Html.ActionLink("Delete", "Delete", "SupAuditClauseDetails", new { id = item.Id }, new { @class = "badge badge-danger" })
+                                    </td>
+                                    <td>@Html.DisplayFor(modelItem => item.SupAuditClauseMaster.ClauseName).ToString()</td>
+                                     <td>@Html.DisplayFor(modelItem => item.ClauseTag)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                                    <td class="pre-wrap">@Html.DisplayFor(modelItem => item.EvaluationCritera)</td>
+                                    <td class="text-center">@Html.DisplayFor(modelItem => item.MaxScore)</td>
+                                    
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    /* CSS to handle multiline text and responsiveness */
+    .pre-wrap {
+        white-space: pre-wrap; /* Preserve whitespace; wrap lines */
+        word-wrap: break-word; /* Break long words to prevent overflow */
+    }
+  
+</style>
+@section scripts
+{
+    <script>
+        $(document).ready(function () {
+            var table = $('#dataTable').DataTable({
+                destroy: true,
+                orderCellsTop: true,
+                "columnDefs": [
+                    { "width": "20%", "targets": 1 }
+
+                ],
+                "order": [[1, "desc"]],
+                "lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "All"]],
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        exportOptions: {
+                            columns: [1, 2, 3, 4, 5]
+                        },
+                        filename: function () {
+                            var d = new Date().toISOString().split('T')[0];
+                            return 'SupAuditClauseDetailSummary_' + d;
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+}

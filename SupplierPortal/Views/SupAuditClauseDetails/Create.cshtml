@@ -1,0 +1,127 @@
+﻿@model SUP_CORE.EFModel.SupAuditClauseDetail
+@{
+    ViewBag.Title = "Create Clause Details";
+}
+@using (Html.BeginForm("Create", "SupAuditClauseDetails", FormMethod.Post))
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.AntiForgeryToken()
+    <div class="content-wrapper">
+        <div class="container-scroller">
+            <div align="right">
+                <p class="col-sm-2 border-left-primary bg-white" align="left" style="margin-right:5px;padding:5px;">
+                    @Html.ActionLink("Back to List", "Index", null, new { @class = "text-primary" })
+                </p>
+            </div>
+            <div class="card border-0 col-md-12">
+                <div class="card-body">
+                    <div class="form">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                        @Html.Label("Clause Name", "Clause Name", htmlAttributes: new { @class = "control-label " })
+                                        <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="form-group">
+                                        @Html.DropDownList("ClauseName", ViewBag.MainClauseList as SelectList, "-Select-", new { @id = "ClauseId", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                        @Html.ValidationMessage("ClauseName", "", new { @class = "text-danger small font-weight-bold" })
+                                    </div>
+                            </div>
+
+                        </div>
+                         <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                        @Html.Label("Clause Tag", "Clause Tag", htmlAttributes: new { @class = "control-label " })
+                                        <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                        @Html.DropDownList("ClauseTag", 
+                                            Enumerable.Range(0, 26).Select(x => new SelectListItem 
+                                            { 
+                                                Text = ((char)('a' + x)).ToString(), 
+                                                Value = ((char)('a' + x)).ToString() 
+                                            }), 
+                                            "-Select-", 
+                                            new { @id = "ClauseTag", @class = "form-control form-control-sm", @autocomplete = "off" })
+                                            @Html.ValidationMessage("ClauseTag", "", new { @class = "text-danger small font-weight-bold" })
+                                    </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                        @Html.Label("Description", "Description", htmlAttributes: new { @class = "control-label " })
+                                        <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                             <div class="col-md-9">
+                            <div class="form-group">
+                                    @Html.TextArea("Description", null, new { @id = "DescriptionId", @class = "form-control form-control-sm", @autocomplete = "Off", @rows = "4"})
+                                @Html.ValidationMessage("Description", "", new { @class = "text-danger small font-weight-bold" })
+                            </div>
+                         </div>
+                        </div>
+                        <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                            @Html.Label("Evaluation Critera", "Evaluation Criteria", htmlAttributes: new { @class = "control-label " })
+                                            <label class="text-danger control-label">*</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                        <div class="form-group">
+                                                @Html.TextArea("EvaluationCritera", null, new { @id = "EvcId", @class = "form-control form-control-sm", @autocomplete = "off", @rows = "4" })
+                                            @Html.ValidationMessage("EvaluationCritera", "", new { @class = "text-danger small font-weight-bold" })
+                                        </div>
+                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    @Html.Label("Max Score", "Max Score", htmlAttributes: new { @class = "control-label " })
+                                    <label class="text-danger control-label">*</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.TextBox("MaxScore", null, new { @id = "MaxScoreId", @class = "form-control form-control-sm",@type="number", @autocomplete = "off", @maxlength = "3" })
+                                    @Html.ValidationMessage("MaxScore", "", new { @class = "text-danger small font-weight-bold" })
+                                </div>
+                            </div>
+                        </div>
+                       
+                                  
+                        </div>
+                    </div>
+                </div>
+            
+        </div>
+        <div class="form-group col-md-12">
+            <div class="col-md-offset-2 col-md-12" align="center">
+                <input type="submit" value="Create" class="btn btn-sm  btn-outline-primary col-sm-1 font" />
+            </div>
+        </div>
+    </div>
+
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#MaxScoreId').on('input', function () {
+            debugger
+            var input = $(this).val();
+            var sanitizedInput = input.replace(/\D/g, ''); // Remove non-digit characters
+
+            if (input !== sanitizedInput) {
+                // Update the input field value with the sanitized input
+                $(this).val(sanitizedInput);
+            }
+        });
+    });
+</script>

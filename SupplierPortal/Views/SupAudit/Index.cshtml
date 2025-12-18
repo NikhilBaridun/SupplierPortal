@@ -1,0 +1,287 @@
+﻿@model IEnumerable<SUP_CORE.EFModel.SupplierAuditMasters>
+
+@{
+    ViewBag.Title = "Supplier Audit List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #Pending {
+        /*border-radius: 25px;
+        background: #7ac745;
+        padding: 3px;
+        padding-left: 8px;
+        padding-right: 8px;
+        color: white;*/
+
+        background: #7ac745;
+        color: white;
+        display: inline-block;
+        padding: 0.25em 0.4em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: 0.35rem;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    #Submitted {
+        /*border-radius: 25px;
+        background: #032980;
+        padding: 3px;
+        padding-left: 8px;
+        padding-right: 8px;
+        color: white;*/
+
+        background: #032980;
+        color: white;
+        display: inline-block;
+        padding: 0.25em 0.4em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: 0.35rem;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+     #Resubmitted {
+        /*border-radius: 25px;
+        background: #f01e2c;
+        padding: 3px;
+        padding-left: 8px;
+        padding-right: 8px;
+        color: white;*/
+
+        background: #f01e2c;
+        color: white;
+        display: inline-block;
+        padding: 0.25em 0.4em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: 0.35rem;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+</style>
+<div id="content">
+    <!-- Begin Page Content -->
+    <div class="container-fluid">
+        <!-- DataTales Example -->
+        <div class="card shadow mb-4  border-0">
+            <div class="card-body bg-white">
+                <p class="col-sm-2 border-left-primary bg-whiteDark" align="left" style="margin-top:10px;padding:5px;">
+                    @Html.ActionLink("Create New", "Create", null, new { @class = "text-primary" })
+                </p>
+                <div class="table-responsive font">
+                    <table class="table" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr class="text-nowrap">
+                                <th>Action</th>
+                                <th>Status</th>
+                                <th>
+                                    Supplier Name
+                                </th>
+                                <th>
+                                   Product Category
+                                </th>
+                                <th>
+                                   Assessment Date
+                                </th>
+                                 <th>
+                                    Contact Person
+                                </th>
+                                <th>
+                                    Email
+                                </th>
+                                 <th>
+                                    Mobile No
+                                </th>
+                                    <th>
+                                    Purchaser
+                                </th>
+                                    <th>
+                                    Audities Name
+                                </th>
+                                <th>
+                                     Auditor Name
+                                </th>
+                                <th>
+                                     Document No
+                                </th>
+                                 <th>
+                                     Revision No
+                                </th>
+                                 <th>
+                                     Auditor Comment
+                                </th>
+                                <th>
+                                     Max Score
+                                </th>
+                                <th>
+                                    Achieved Score
+                                </th>
+                                <th>
+                                    Revised Score
+                                </th>
+                                <th>
+                                    Achieved %
+                                </th>
+                                  <th>
+                                    Revised %
+                                </th>
+                                 <th>
+                                    Achieved Grade
+                                </th>
+                                    <th>
+                                    Revised Grade
+                                </th>
+                                <th>
+                                     Supplier Comment
+                                </th> 
+                          </tr>
+                        </thead>
+                        <tbody class="text-nowrap">
+                            @foreach (var item in Model)
+                            {
+                            <tr>
+                                    
+                                    <td>
+                                        @if(item.Status == 0 || item.Status == 1)
+                                        {
+                                            @Html.ActionLink("Edit", "Edit", "SupAudit", new { id = item.Id }, new { @class = "badge badge-primary" }) <text> | </text>
+                                            @Html.ActionLink("Delete", "Delete", "SupAudit", new { id = item.Id }, new { @class = "badge badge-danger" })
+                                        }
+                                        @if(item.Status == 1){
+                                            <text> | </text>
+                                            @Html.ActionLink("Submit", "SubmitAudit", "SupAudit", new { id = item.Id }, new { @class = "badge badge-primary" }) 
+                                        }   
+                                        @if(item.Status == 2 || item.Status == 3){
+                                            @Html.ActionLink("View", "ViewSubAudit", "SupAudit", new { id = item.Id }, new { @class = "badge badge-success" }) 
+                                        } 
+                                        
+                                        
+                                    </td>
+                                
+                                <td>
+                                     @if(item.Status == 0 || item.Status == 1){
+                                             <b id="Pending">Pending</b>
+                                        } 
+                                        @if(item.Status == 2){
+                                                <b id="Submitted">Sub. To Supp</b>
+                                        }
+                                         @if(item.Status == 3){
+                                             <b id="Submitted">Sub. By Supp</b>
+                                        } 
+                                        @if(item.Status == 4){
+                                          
+                                            <b id="Resubmitted">ReSub. To Supp</b>
+                                        } 
+                                         
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SupplierName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProdCatName)
+                                </td>
+                                 <td>
+                                    @*@Html.DisplayFor(modelItem => item.AssessmentDate)*@
+                                    @item.AssessmentDate.Value.ToString("dd-MM-yyyy")
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ContactPerson)
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.Email)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.MobileNo)
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.Purchaser)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AuditiesName)
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.AuditorName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DocumentNo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RevisionNo)
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.AuditorComment)
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.MaxScore)
+                                </td>
+                                   <td>
+                                    @Html.DisplayFor(modelItem => item.AchievedScore)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RevisedScore)
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.ClauseTotalPercentage)&nbsp;%
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RClauseTotalPercentage)&nbsp;%
+                                </td>
+                                 <td>
+                                    @Html.DisplayFor(modelItem => item.Grade)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RGrade)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SupplierComment)
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts
+{
+    <script>
+        $(document).ready(function () {
+            var table = $('#dataTable').DataTable({
+                destroy: true,
+                orderCellsTop: true,
+                "columnDefs": [
+                    { "width": "20%", "targets": 1 }
+
+                ],
+                "order": [[1, "desc"]],
+                "lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "All"]],
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        exportOptions: {
+                            columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+                        },
+                        filename: function () {
+                            var d = new Date().toISOString().split('T')[0];
+                            return 'SupAuditSummary_' + d;
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+}

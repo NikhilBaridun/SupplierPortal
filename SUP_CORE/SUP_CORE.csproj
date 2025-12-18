@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B16F36CD-540F-42F2-9287-7C05027B193C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SUP_CORE</RootNamespace>
+    <AssemblyName>SUP_CORE</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\GLassLineProject\GL_CORE\bin\Debug\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\..\GLassLineProject\GL_CORE\bin\Debug\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DTO\FindLastSuppIDDTO.cs" />
+    <Compile Include="DTO\PMSCDTO.cs" />
+    <Compile Include="DTO\PODTO.cs" />
+    <Compile Include="DTO\InspSupDTO.cs" />
+    <Compile Include="DTO\QLT_POTxnDTO.cs" />
+    <Compile Include="DTO\TrsDTO.cs" />
+    <Compile Include="DTO\QLT_PODTO.cs" />
+    <Compile Include="DTO\SuppDTO.cs" />
+    <Compile Include="EFModelViews\RejectList.cs" />
+    <Compile Include="EFModel\ClauseTotalViewModel.cs" />
+    <Compile Include="EFModel\NewSupplier.cs" />
+    <Compile Include="EFModel\QLT_IMailMaster.cs" />
+    <Compile Include="EFModel\LGH_DTO.cs" />
+    <Compile Include="DTO\VendDTO.cs" />
+    <Compile Include="EFModelViews\LoginUserMasters.cs" />
+    <Compile Include="EFModel\BaseModel.cs" />
+    <Compile Include="EFModel\RejectMaster.cs" />
+    <Compile Include="EFModel\SupAuditClauseDetail.cs" />
+    <Compile Include="EFModel\SupAuditClauseMaster.cs" />
+    <Compile Include="EFModel\SupAuditDetail.cs" />
+    <Compile Include="EFModel\SupAuditSummary.cs" />
+    <Compile Include="EFModel\SupAuditTransition.cs" />
+    <Compile Include="EFModel\SupplierAuditMasters.cs" />
+    <Compile Include="EFModel\SupReviseModel.cs" />
+    <Compile Include="EFModel\SupSubTotal.cs" />
+    <Compile Include="EFModel\TransactionMaster.cs" />
+    <Compile Include="EFModel\BPTMaster.cs" />
+    <Compile Include="EFModel\CountryMaster.cs" />
+    <Compile Include="EFModel\CurrencyMaster.cs" />
+    <Compile Include="EFModel\Customer.cs" />
+    <Compile Include="EFModel\EngineerMaster.cs" />
+    <Compile Include="EFModel\InvoiceDetails.cs" />
+    <Compile Include="EFModel\Invoice_Log.cs" />
+    <Compile Include="EFModel\StatusMaster.cs" />
+    <Compile Include="EFModel\LoginHistory.cs" />
+    <Compile Include="EFModel\MainMenuMaster.cs" />
+    <Compile Include="EFModel\MaterialSubC_Log.cs" />
+    <Compile Include="EFModel\OpenPO_Log.cs" />
+    <Compile Include="EFModel\PMSC.cs" />
+    <Compile Include="EFModel\PODetailsTr.cs" />
+    <Compile Include="EFModel\POUpload.cs" />
+    <Compile Include="EFModel\QLT_PODetailsTr.cs" />
+    <Compile Include="EFModel\RoleMasters.cs" />
+    <Compile Include="EFModel\StateMaster.cs" />
+    <Compile Include="EFModel\SubMenuMaster.cs" />
+    <Compile Include="EFModel\Supplier_Log.cs" />
+    <Compile Include="EFModel\SupRelTrs.cs" />
+    <Compile Include="EFModel\UserAccessMaster.cs" />
+    <Compile Include="EFModel\UserMasters.cs" />
+    <Compile Include="EFModel\VendorMaster.cs" />
+    <Compile Include="EFModel\V_DueChart.cs" />
+    <Compile Include="EFModel\V_PMSCChart.cs" />
+    <Compile Include="EFModel\V_POMonthYearWiseOrder.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

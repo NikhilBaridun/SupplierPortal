@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="/Content/vendor/fontawesome-free/css/all.min.css" rel="stylesheet"/>
+<link href="/Content/css/sb-admin-2.css" rel="stylesheet"/>
+<link href="/Content/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet"/>
+<link href="/Content/css/buttons.dataTables.min.css" rel="stylesheet"/>
+<link href="/Scripts/searchPanes.dataTables.min.css" rel="stylesheet"/>
+<link href="/Scripts/select.dataTables.min.css" rel="stylesheet"/>
+<link href="/Scripts/fixedColumns.dataTables.min.css" rel="stylesheet"/>
+<link href="/Content/css/select2.min.css" rel="stylesheet"/>
+
+    <link href="/Content/themes/base/jquery-ui.css" rel="stylesheet">
+    <script src="/Scripts/modernizr-2.6.2.js"></script>
+<script src="/Scripts/modernizr-2.8.3.js"></script>
+
+    <style>
+        .zoom {
+            zoom: 90%;
+        }
+
+        .error {
+            border-color: #F08080;
+            color: red;
+            font-size: 12px;
+            width: 100%;
+        }
+
+        .font {
+            font-family: GilmerMdm;
+        }
+
+        .font-size {
+            font-size: small;
+        }
+
+        .padding-drop {
+            padding: 2px;
+        }
+    </style>
+    <style type="text/css">
+        .glyphicon-calendar {
+            font-size: 15pt;
+        }
+
+        .input-group {
+            width: 180px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+            <!--Start of Sidebar -->
+
+<ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar" style="background-color:#032980">
+    <li class="nav-item dropdown no-arrow active">
+
+        <div class="sidebar-brand-icon bg-white">
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="#">
+                <img class="card-img-top" src="/Images/GMM-22-Corporate Logo_230x59.png" alt="lgCmpny">
+            </a>
+        </div>
+    </li>
+    <!-- Nav Item - Dashboard -->
+    <li class="nav-item active">
+        <a class="nav-link text-white" href="/Home/Index">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider" />
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Menu_8" aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fa fa-list"></i>
+                    <span>Proposal</span>
+                </a>
+                <div id="Menu_8" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                            <a class="collapse-item" href="/CRPropsalMaster/IndexCRP">
+                                <i class="fa fa-minus-circle pr-2"></i>Create Proposal
+                            </a>
+                    </div>
+                </div>
+            </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider" />
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Menu_7" aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fa fa-list"></i>
+                    <span>Reports</span>
+                </a>
+                <div id="Menu_7" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                            <a class="collapse-item" href="/ReportMaster/OffrIndex">
+                                <i class="fa fa-minus-circle pr-2"></i>Offer Report
+                            </a>
+                    </div>
+                </div>
+            </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider" />
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Menu_1" aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fa fa-list"></i>
+                    <span>Masters</span>
+                </a>
+                <div id="Menu_1" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                            <a class="collapse-item" href="/RoleMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Role Master
+                            </a>
+                            <a class="collapse-item" href="/CategoryMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Category Master
+                            </a>
+                            <a class="collapse-item" href="/UserMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>User Master
+                            </a>
+                            <a class="collapse-item" href="/MixingTypeMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>MixingType Master
+                            </a>
+                            <a class="collapse-item" href="/MotorSizeMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>MotorSize Master
+                            </a>
+                            <a class="collapse-item" href="/MixingScaleMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>MixingScale Master
+                            </a>
+                            <a class="collapse-item" href="/NQMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>NQ Master
+                            </a>
+                            <a class="collapse-item" href="/NpMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>NP Master
+                            </a>
+                            <a class="collapse-item" href="/BaffleTypeMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Baffle Master
+                            </a>
+                            <a class="collapse-item" href="/GearTypeMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>GearBox Master
+                            </a>
+                            <a class="collapse-item" href="/BTDishMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Bottom Dish
+                            </a>
+                            <a class="collapse-item" href="/TPDishMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Top Dish
+                            </a>
+                            <a class="collapse-item" href="/GRModelMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>BTPL-Inline
+                            </a>
+                            <a class="collapse-item" href="/MTRSMFr/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>MTR Master
+                            </a>
+                            <a class="collapse-item" href="/IndMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Industry Master
+                            </a>
+                            <a class="collapse-item" href="/DepartmentMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Department Master
+                            </a>
+                            <a class="collapse-item" href="/PDMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Process Duty
+                            </a>
+                            <a class="collapse-item" href="/GasTypeMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Gas Type Master
+                            </a>
+                            <a class="collapse-item" href="/MaterialMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Material Master
+                            </a>
+                            <a class="collapse-item" href="/CustomerMaster/Index">
+                                <i class="fa fa-minus-circle pr-2"></i>Customer Master
+                            </a>
+                            <a class="collapse-item" href="/Configuration/EditUserAccess">
+                                <i class="fa fa-minus-circle pr-2"></i>Edit Access Details
+                            </a>
+                    </div>
+                </div>
+            </li>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider d-none d-md-block" />
+    <!-- Sidebar Toggler (Sidebar) -->
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0 bg-Blue" id="sidebarToggle"></button>
+    </div>
+</ul>
+
+        <!-- End of Sidebar -->
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+                <div class="topbar-divider d-none d-sm-block"></div>
+
+                <!-- Nav Item - User Information -->
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-transparent topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link bg-transparent d-md-none  mr-3">
+                        <i class="fa fa-bars text-primary"></i>
+                    </button>
+                    <div class="ml-2">
+                        <h5 class="font-weight-bold"></h5>
+                    </div>
+                    <p class="mx-auto">
+                        
+<!-- display errors -->
+<!-- display warnings -->
+<!-- display success -->
+<!-- display success -->
+
+
+                    </p>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <!-- Nav Item - User Information -->
+
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
+                                <img class="img-profile rounded-circle" src="/Images/undraw_profile.svg">
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                 aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="/Account/ResetPassword">
+                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Change Password
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+
+                <!-- End of Topbar -->
+
+                <div class="container-fluid">
+                    
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Error</title>
+</head>
+<body>
+    <hgroup>
+        <h1>Error.</h1>
+        <h2>An error occurred while processing your request.</h2>
+    </hgroup>
+</body>
+</html>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white ">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright © 2023 GMM Pfaudler Limited</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+<form action="/Account/LogOff" class="navbar-right" id="logoutForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="byhJ9Y4qO_5RrA1XsTkD7ki5ZSE-ErDy4SePTCxNItTuvoj8cOvzQ9xNSDPchaAcXFZNRakFaCFcZHvo7pDY61WfmzMzLSp8hQv8Zz2IUGs1" />                            <a class="btn btn-primary" href="javascript:document.getElementById('logoutForm').submit()">Log Out</a>
+</form>                    <button class="btn btn-outline-secondary" type="button" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Scripts/jquery-3.5.1.min.js"></script>
+<script src="/Scripts/jquery.validate.js"></script>
+<script src="/Content/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/Content/vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="/Scripts/js/sb-admin-2.min.js"></script>
+
+    <script src="/Scripts/jquery-ui-1.11.4.min.js"></script>
+<script src="/Content/vendor/datatables/jquery.dataTables.min.js"></script>
+<script src="/Scripts/dataTables.buttons.min.js"></script>
+<script src="/Scripts/jszip.min.js"></script>
+<script src="/Scripts/vfs_fonts.js"></script>
+<script src="/Scripts/pdfmake.min.js"></script>
+<script src="/Scripts/buttons.html5.min.js"></script>
+<script src="/Scripts/buttons.colVis.min.js"></script>
+<script src="/Scripts/dataTables.responsive.min.js"></script>
+<script src="/Content/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+<script src="/Scripts/responsive.bootstrap.min.js"></script>
+<script src="/Scripts/moment.min.js"></script>
+<script src="/Scripts/datetime-moment.js"></script>
+<script src="/Scripts/js/select2.min.js"></script>
+
+    
+    <script>
+        $(function () {
+            $(".alert").fadeTo(4000, 500).slideUp(500, function () {
+                $(".alert").slideUp(500);
+            });
+        });
+        $(document).keypress(function (e) {
+            if (e.keyCode === 13) {
+                e.preventDefault(); return false;
+            }
+        });
+    </script>
+
+</body>
+</html>
